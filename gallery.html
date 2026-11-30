@@ -421,7 +421,9 @@ header nav .li-txt{display:none}header nav .contributor-access-link{opacity:.68}
 header nav a[aria-current=true]{text-decoration:underline;text-underline-offset:6px}
 @media(max-width:1100px){header .nav{position:relative;min-height:70px}header .menu-btn{display:block;border-radius:999px}header nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff!important;gap:0;flex-direction:column;align-items:stretch}header nav.open{display:flex}header nav a,header nav a:not(.nav-cta){display:block!important;padding:16px var(--pad)!important;border-top:1px solid #d8dede}header nav .li-nav{width:auto;height:auto;border-radius:0;border:0;border-top:1px solid #d8dede}header nav .li-ico{display:none}header nav .li-txt{display:inline}header nav .attend{display:flex!important;margin:10px var(--pad);justify-content:space-between}}
 </style>
-</head>
+<style>
+.edition-title{font:400 clamp(24px,2.4vw,36px)/1.2 Arial,sans-serif;letter-spacing:-.035em;margin:0 0 24px;color:#17282e}.gallery-empty{padding:30px 0 50px;color:#566b73;font-size:16px}.film-grid{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.film-grid .gl-item{aspect-ratio:16/9;margin:0}.film-grid .gl-item img,.film-grid .gl-item video{width:100%;height:100%;object-fit:cover}@media(max-width:800px){.film-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.film-grid{grid-template-columns:1fr}}
+</style></head>
 <body>
 <header>
 <div class="wrap nav">
@@ -443,7 +445,7 @@ header nav a[aria-current=true]{text-decoration:underline;text-underline-offset:
 <div class="gallery-copy">
     <span class="label">Gallery</span>
     <h1>Inside the <i>Circuit.</i></h1>
-    <p>Photographs and films from every edition, beginning with Mauritius 2026.</p>
+    <p>Explore photographs and films from our Mauritius and Nairobi editions.</p>
     </div>
   </div>
 </section>
@@ -451,10 +453,10 @@ header nav a[aria-current=true]{text-decoration:underline;text-underline-offset:
   <div class="wrap">
     <div class="gl-head">
       <div><span class="label cyan">Gallery</span><h2>Inside<br>the Circuit.</h2></div>
-      <p class="lead">Photographs and films from every edition, beginning with Mauritius 2026.</p>
+      <p class="lead">Explore photographs and films from our Mauritius and Nairobi editions.</p>
     </div>
     <div class="gl-filters" id="glFilters" role="tablist" aria-label="Filter gallery"></div>
-    <div class="gl-grid" id="glGrid"></div>
+    <h2 id="editionTitle" class="edition-title">All photographs</h2><p id="galleryEmpty" class="gallery-empty" hidden></p><div class="gl-grid" id="glGrid"></div>
     <div class="gl-more-wrap"><button class="gl-more" id="glMore" type="button" hidden>Load more</button><span class="gl-count" id="glCount"></span></div>
   </div>
 </section>
@@ -491,10 +493,12 @@ navEl.addEventListener('click',e=>{if(e.target.tagName==='A'){navEl.classList.re
   let ALL=[], VIEW=[], shown=0, filter='photos', cur=0, pushed=false;
   function drop(src){
     const vi=VIEW.findIndex(i=>i.src===src); if(vi<0) return;
-    ALL=ALL.filter(i=>i.src!==src); VIEW.splice(vi,1);
+    ALL=ALL.filter(i=>i.src!==src); VIEW.splice(vi,1); buildFilters();
     if(vi<shown) shown--;
     grid.querySelectorAll('.gl-item').forEach((b,k)=>b.dataset.i=k);
     count.textContent=VIEW.length?`${Math.min(shown,VIEW.length)} of ${VIEW.length}`:'';
+    more.hidden=shown>=VIEW.length;
+    if(!VIEW.length){document.getElementById('galleryEmpty').hidden=false;document.getElementById('galleryEmpty').textContent='No media available in this section.';}
     if(box.open){ if(!VIEW.length){close();return;} if(vi<=cur) cur=Math.max(0,cur-(vi<cur?1:0)); show(cur); }
   }
   window.__glDrop=drop;
@@ -531,6 +535,7 @@ navEl.addEventListener('click',e=>{if(e.target.tagName==='A'){navEl.classList.re
       const exists=new Set(R.map(i=>i.src));
       J=J.filter(i=>i.type==='youtube'||/^https?:/.test(i.src)||exists.has(i.src));
     }
+    const repoByPath=new Map(R.map(i=>[i.src,i])); J=J.map(i=>({...i,edition:i.edition||repoByPath.get(i.src)?.edition||''}));
     const seen=new Set(J.map(i=>i.src));
     return J.concat(R.filter(i=>!seen.has(i.src)));
   }
@@ -543,9 +548,26 @@ navEl.addEventListener('click',e=>{if(e.target.tagName==='A'){navEl.classList.re
     if(it.type==='youtube') return `<button class="gl-item" data-source="${esc(it.src)}" data-i="${i}" type="button" aria-label="Play film: ${esc(cap)}"><img src="https://i.ytimg.com/vi/${ytId(it.src)}/hqdefault.jpg" alt="${esc(cap)}" loading="lazy"><span class="play">Film</span></button>`;
     return `<button class="gl-item" data-source="${esc(it.src)}" data-i="${i}" type="button" aria-label="Play video: ${esc(cap)}">${it.poster?`<img src="${esc(assetURL(it.poster))}" alt="${esc(cap)}" loading="lazy">`:`<video src="${esc(assetURL(it.src))}#t=0.5" muted playsinline preload="metadata"></video>`}<span class="play">Video</span></button>`;
   }
+  function editionOf(it){
+    const value = String(it.edition||'').toLowerCase();
+    const source = String(it.src||'').toLowerCase();
+    if(/mauritius|\bmru\b/.test(value)) return 'mauritius';
+    if(/nairobi|\bnbo\b|\bkenya\b/.test(value)) return 'nairobi';
+    if(/mauritius|(?:^|[\/_-])mru(?:[\/_-]|$)/.test(source)) return 'mauritius';
+    if(/nairobi|(?:^|[\/_-])nbo(?:[\/_-]|$)|(?:^|[\/_-])kenya(?:[\/_-]|$)/.test(source)) return 'nairobi';
+    return 'unassigned';
+  }
+  const matches=(it,f)=>f==='videos'?it.type!=='image':it.type==='image'&&(f==='photos'||editionOf(it)===f);
+  const names={photos:'All photographs',mauritius:'Mauritius 2026',nairobi:'Nairobi 2026',videos:'Videos & films',unassigned:'Other photographs'};
   function apply(){
-    VIEW=ALL.filter(it=>filter==='all'||(filter==='photos'&&it.type==='image')||(filter==='videos'&&it.type!=='image')||it.edition===filter);
-    shown=0; grid.innerHTML=''; page();
+    VIEW=ALL.filter(it=>matches(it,filter));
+    shown=0; grid.innerHTML='';
+    document.getElementById('editionTitle').textContent=names[filter];
+    grid.classList.toggle('film-grid',filter==='videos');
+    const empty=document.getElementById('galleryEmpty');
+    empty.hidden=VIEW.length>0;
+    empty.textContent=filter==='videos'?'Films will appear here when published.':'Photographs for this edition will appear here when published.';
+    page();
   }
   function page(){
     const next=VIEW.slice(shown,shown+STEP);
@@ -555,14 +577,10 @@ navEl.addEventListener('click',e=>{if(e.target.tagName==='A'){navEl.classList.re
     count.textContent=VIEW.length?`${Math.min(shown,VIEW.length)} of ${VIEW.length}`:'';
   }
   function buildFilters(){
-    const eds=[...new Set(ALL.map(i=>i.edition).filter(Boolean))];
-    const nP=ALL.filter(i=>i.type==='image').length, nV=ALL.length-nP;
-    const opts=[['all','All',ALL.length]];
-    if(nP){opts.push(['photos','Photos',nP]);}
-    if(nV) opts.push(['videos','Videos',nV]);
-    if(eds.length>1) eds.forEach(e=>opts.push([e,e,ALL.filter(i=>i.edition===e).length]));
-    filters.hidden=opts.length<2;
-    filters.innerHTML=opts.map(([v,t,n])=>`<button type="button" role="tab" data-f="${esc(v)}" aria-selected="${v===filter}">${esc(t)}<small>${n}</small></button>`).join('');
+    const keys=['photos','mauritius','nairobi','videos'];
+    if(ALL.some(it=>matches(it,'unassigned'))) keys.push('unassigned');
+    filters.hidden=false;
+    filters.innerHTML=keys.map(v=>`<button type="button" role="tab" data-f="${v}" aria-selected="${v===filter}">${names[v]}<small>${ALL.filter(it=>matches(it,v)).length}</small></button>`).join('');
   }
   filters.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;
     filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));apply();});
@@ -599,7 +617,7 @@ navEl.addEventListener('click',e=>{if(e.target.tagName==='A'){navEl.classList.re
   /* load: gallery.json if present, otherwise scan the repo folder */
   (async()=>{
     try{ALL=await loadAll();}catch(_){ALL=[];}
-    if(!ALL.length){sec.hidden=false;grid.innerHTML='<p style="color:#7a828c;font-size:15px">Photographs are being added. Please check back shortly.</p>';filters.hidden=true;return;}
+    
     sec.hidden=false;if(!ALL.some(it=>it.type==='image'))filter='all';buildFilters();apply();
     
   })();
