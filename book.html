@@ -467,9 +467,37 @@ header nav a[aria-current=true]{text-decoration:underline;text-underline-offset:
 .deal .price b{font:800 34px/1 Archivo,Arial,sans-serif;color:#0b0b0b}
 .deal .price small{font:700 11px Archivo,sans-serif;letter-spacing:.12em;margin-left:4px;color:var(--soft)}
 .deal .price em{display:block;font-style:normal;font-size:12px;color:var(--grey);margin-top:6px}
+.deal .perf{position:relative;height:0;border-top:2px dashed #b9c3c5;margin:0 22px}
+.deal .perf::before,.deal .perf::after{content:"";position:absolute;top:-14px;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid var(--line)}
+.deal .perf::before{left:-36px;clip-path:inset(0 0 0 50%)}
+.deal .perf::after{right:-36px;clip-path:inset(0 50% 0 0)}
+.deal{overflow:visible!important}
+.deal .phw{border-radius:8px 8px 0 0;overflow:hidden}
+.deal .tix{grid-column:1/-1;display:flex;align-items:center;gap:14px}
+.deal .tix .barcode{display:block!important;flex:1;height:34px;color:#0b0b0b;opacity:.85}
+.deal .tix-no{font:700 11px Archivo,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#53666c;white-space:nowrap}
 .deal .book{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;background:#a22222;color:#fff;font:800 clamp(15px,1.4vw,19px) Archivo,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:16px 20px}
 .deal .book:hover{background:#861b1b}
 @media(max-width:650px){.deal .ph{aspect-ratio:1.45/1}.deal .info{grid-template-columns:1fr}.deal .price{text-align:left}}
+.alt-pay{display:flex;flex-wrap:wrap;gap:6px 22px}
+.mpesa-steps{margin:16px 0 0;padding-left:20px;font-size:14px;line-height:1.75;color:#3d4650}
+.mpesa-till{font-weight:800;letter-spacing:.08em}
+.mpesa-break{font-size:13px;color:var(--grey);line-height:1.6}
+.bank-box{margin:26px 0 8px;padding:24px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:620px}
+.bank-ref,.bank-amt{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:14px}
+.bank-ref .k,.bank-amt .k{flex-basis:100%}
+.bank-ref strong{font:800 26px Archivo,Arial,sans-serif;letter-spacing:.06em;color:#0b0b0b}
+.bank-amt strong{font:800 22px Archivo,Arial,sans-serif;color:#0b0b0b}
+.bank-dl{display:grid;grid-template-columns:140px 1fr;gap:8px 16px;margin:18px 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.bank-dl dt{font:600 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.bank-dl dd{margin:0;color:var(--ink);word-break:break-all}
+.bank-steps{padding-left:20px;font-size:14px;line-height:1.7;color:#3d4650}
+.copy{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;margin-left:6px}
+@media(max-width:650px){.bank-dl{grid-template-columns:1fr}.bank-dl dd{margin-bottom:6px}}
+@media print{header,footer,.mbar,#access,.preview,.hero,.done .link,.done-stay{display:none!important}}
+.live .barcode{display:block!important;margin:0 26px 22px;height:40px;color:#f6f2e9;opacity:.55}
+.live .tear::after{display:block!important;background:radial-gradient(circle 13px at 0 50%,#f5f7f7 98%,transparent) left/50% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#f5f7f7 98%,transparent) right/50% 100% no-repeat}
+.live .tear::before{border-top:2px dashed rgba(255,255,255,.35)!important}
 </style>
 </head>
 <body>
@@ -496,7 +524,7 @@ header nav a[aria-current=true]{text-decoration:underline;text-underline-offset:
       <span class="rule" aria-hidden="true"></span>
       <h1>Building Africa,<br>by Africa, for Africa.</h1>
       <span class="strap">The African Circuit · Bookings open</span>
-      <p>Choose your event below, then your pass. <a href="index.html#editions">See the full 2027 calendar</a></p>
+      <p>Choose your event below, then your pass.</p>
     </div>
     <div class="deals" id="deals" aria-label="Events open for booking"></div>
   </div>
@@ -506,7 +534,7 @@ header nav a[aria-current=true]{text-decoration:underline;text-underline-offset:
   <div class="wrap">
     <div class="sec-head">
       <div><span class="k">Access</span><h2>Pick your pass.</h2></div>
-      <p>Choose the event, then your pass. It is carried into your registration below. All prices are in USD and exclude VAT.</p>
+      <p>Choose the event, then your pass. It is carried into your registration below. Prices are in USD; VAT is added at checkout.</p>
     </div>
     <div class="evt-switch" role="group" aria-label="Event">
       <button type="button" data-event="cpt" aria-pressed="true">Cape Town Assembly · Mid-February 2027</button>
@@ -514,7 +542,7 @@ header nav a[aria-current=true]{text-decoration:underline;text-underline-offset:
     </div>
     <p class="evt-intro" id="evtIntro"></p>
     <div class="passes" id="passes"></div>
-    <div class="notes"><span>Prices exclude VAT, which is added at the applicable rate.</span><span id="evtNote"></span></div>
+    <div class="notes"><span id="vatNote">Prices exclude VAT, which is added at checkout.</span><span id="evtNote"></span></div>
     <details class="compare" id="compareWrap">
       <summary>Compare what's included</summary>
       <div class="tbl-wrap"><table id="compare"></table></div>
@@ -645,7 +673,12 @@ header nav a[aria-current=true]{text-decoration:underline;text-underline-offset:
               <label class="consent" style="margin-top:14px"><input type="checkbox" name="consent" value="yes" required><span>I agree that The African Circuit may use these details to process my booking and contact me about this event. <a href="privacy-policy.html" style="border-bottom:1px solid var(--gold)">Privacy policy</a></span></label>
               <button class="submit" type="submit" id="submitBtn">Continue to secure payment →</button>
               <div class="pay-note" id="payNote"></div>
-              <button class="invoice-alt" type="button" id="invoiceBtn">Request a corporate invoice instead</button>
+              <div class="alt-pay">
+                <button class="invoice-alt" type="button" id="bankBtn">Pay by bank transfer instead</button>
+                <button class="invoice-alt" type="button" id="mpesaBtn">Pay by M-Pesa (Kenya) instead</button>
+                <button class="invoice-alt" type="button" id="linkBtn">Request a hotel payment link</button>
+                <button class="invoice-alt" type="button" id="invoiceBtn">Request a corporate invoice instead</button>
+              </div>
               <div class="status" id="formStatus" role="status" aria-live="polite"></div>
               <div class="paypal-stage" id="paypalStage" hidden>
                 <div class="paypal-head"><strong id="paypalTotal">USD</strong><span>Secure checkout · PayPal</span></div>
@@ -662,6 +695,20 @@ header nav a[aria-current=true]{text-decoration:underline;text-underline-offset:
                 </div>
                 <div id="paypal-button-container"></div>
               </div>
+              <div class="paypal-stage" id="mpesaStage" hidden>
+                <div class="paypal-head"><strong id="mpesaTotal">KES</strong><span>M-Pesa · Buy Goods</span></div>
+                <div class="mpesa-break" id="mpesaBreak"></div>
+                <ol class="mpesa-steps">
+                  <li>Open <b>M-Pesa</b>, choose <b>Lipa na M-Pesa</b>, then <b>Buy Goods and Services</b>.</li>
+                  <li>Enter till number <b class="mpesa-till" id="mpesaTill">553252</b> (Trademark Hotel).</li>
+                  <li>Enter the exact amount, <b id="mpesaAmt">KES</b>, then your PIN.</li>
+                  <li>Copy the 10-character transaction code from your confirmation SMS and paste it below.</li>
+                </ol>
+                <div class="f" style="margin-top:20px"><label for="f-mpesa">M-Pesa transaction code <i>*</i></label><input id="f-mpesa" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase" placeholder="e.g. SKL4ABC123"></div>
+                <button class="submit" type="button" id="mpesaConfirm">Confirm my M-Pesa booking →</button>
+                <p class="pay-note">Your seat is confirmed once Trademark Hotel matches your code against its M-Pesa statement. Your confirmation follows by email.</p>
+                <button class="invoice-alt" type="button" id="mpesaBack">← Back to other payment options</button>
+              </div>
             </div>
           </div>
         </form>
@@ -670,6 +717,25 @@ header nav a[aria-current=true]{text-decoration:underline;text-underline-offset:
           <span class="k" id="doneK">Payment confirmed</span>
           <h3 id="doneH">You’re in.</h3>
           <p id="doneP">Your booking has been recorded. Keep your PayPal confirmation for your records; your African Circuit confirmation will follow by email.</p>
+          <div class="bank-box" id="doneBank" hidden>
+            <div class="bank-ref"><span class="k">Your payment reference</span><strong id="bankRef">—</strong><button type="button" class="copy" data-copy="#bankRef">Copy</button></div>
+            <div class="bank-amt"><span class="k">Amount to transfer</span><strong id="bankAmt">—</strong></div>
+            <dl class="bank-dl">
+              <dt>Beneficiary</dt><dd>PHILANTHROPIC FOUNDATION</dd>
+              <dt>Bank</dt><dd>AfrAsia Bank Ltd</dd>
+              <dt>Bank address</dt><dd>Bowen Square, 10, Dr Ferriere Street, Port Louis, Mauritius</dd>
+              <dt>Account number</dt><dd><span id="bkAcc">138799000000016</span> <button type="button" class="copy" data-copy="#bkAcc">Copy</button></dd>
+              <dt>IBAN</dt><dd><span id="bkIban">MU77AFBL2501138799000000016USD</span> <button type="button" class="copy" data-copy="#bkIban">Copy</button></dd>
+              <dt>SWIFT / BIC</dt><dd><span id="bkSwift">AFBLMUMU</span> <button type="button" class="copy" data-copy="#bkSwift">Copy</button></dd>
+              <dt>Account currency</dt><dd>USD</dd>
+            </dl>
+            <ol class="bank-steps">
+              <li>Make the transfer in <b>USD</b> for the amount above, which includes VAT.</li>
+              <li>Enter your reference <b id="bankRef2">—</b> in the payment details, so we can match your transfer to your booking.</li>
+              <li>International transfers take time to arrive: please allow <b>3 to 5 working days</b> for confirmation. We email your confirmation once the payment lands.</li>
+            </ol>
+            <button type="button" class="invoice-alt" onclick="window.print()">Print or save these details</button>
+          </div>
           <p style="display:flex;gap:22px;flex-wrap:wrap"><a class="link" href="index.html#attend">Upcoming events</a><a class="link" href="index.html#programme">Past programmes</a></p>
         </div>
       </div>
@@ -689,11 +755,12 @@ header nav a[aria-current=true]{text-decoration:underline;text-underline-offset:
             <div><span class="k">Per seat</span><b id="lvPrice">—</b></div>
             <div><span class="k">Dates</span><b id="lvDates">—</b></div>
             <div><span class="k">City</span><b id="lvCity">—</b></div>
-            <div><span class="k">VAT</span><b>Excluded</b></div>
+            <div><span class="k" id="lvVatK">VAT</span><b id="lvVat">—</b></div>
           </div>
-          <div class="live-total"><span class="k" style="color:#9fa9b4">Total excl. VAT</span><strong id="lvTotal">—</strong></div>
+          <div class="live-total"><span class="k" style="color:#9fa9b4">Total incl. VAT</span><strong id="lvTotal">—</strong></div>
+          <div class="barcode" aria-hidden="true"></div>
         </div>
-        <p>Payments are processed in USD. Prices exclude VAT, travel and accommodation.</p>
+        <p>Payments are processed in USD and include VAT. Travel and accommodation are not included.</p>
       </aside>
     </div>
   </div>
@@ -714,13 +781,16 @@ const CONFIG = {
   paymentApi: "https://african-circuit-payments.delicate-wood-4b13.workers.dev",
   formspree: "https://formspree.io/f/xeaoklgq",
   currency: "USD",
-  /* Set to true only after the payment Worker knows the product ids and prices below.
-     While false, bookings are recorded and the team sends a payment link or invoice. */
-  onlinePayment: false,
+  /* Booking emails: set formspreeBooking to a separate Formspree form with Auto Response switched on,
+     so bookers get a confirmation email without partnership enquiries getting one too. */
+  formspreeBooking: "https://formspree.io/f/xeaoklgq",
+  /* Set to true once the payment Worker knows the product ids and prices below.
+     It switches on PayPal, M-Pesa and the hotel payment link. Bank transfer and invoices work either way. */
+  workerReady: false,
   events: {
     cpt: { code:"CPT", city:"Cape Town, South Africa", edition:"The African Capital Assembly · Cape Town · mid-February 2027",
       type:"Flagship Assembly", name:"The African Capital Assembly · Cape Town", cityShort:"Cape Town", title:"The African Capital Assembly", dateNote:"Exact dates and venue announced by the end of December 2026", when:"Mid-February 2027", img:"images/book/cape-town.webp", format:"2 days + The Conduit", from:250, heroNote:"Introductory rate · first 100 passes",
-      dates:"Mid-February 2027", tba:true, seatsLabel:"Seats", maxSeats:20, invitation:true, defaultProduct:"cpt-full",
+      dates:"Mid-February 2027", tba:true, vatRate:15, vatLabel:"South African VAT", methods:["paypal","bank","invoice"], seatsLabel:"Seats", maxSeats:20, invitation:true, defaultProduct:"cpt-full",
       intro:"<b>The African Capital Assembly in Cape Town</b> opens the 2027 Circuit: two days of panels and The Conduit networking evening. The first 100 Full Assembly passes are offered at an introductory rate of USD 250. Exact dates and venue will be announced by the end of December 2026.",
       note:"Closed-door sessions are curated by invitation and are not part of any pass.",
       products:[
@@ -736,7 +806,7 @@ const CONFIG = {
         ["Lunch and refreshments","Included","Included","—"],["Delegate materials","Included","Included","—"],["The Conduit","—","Included","Included"],["Price excl. VAT","USD 300","USD 250 introductory, then USD 800","USD 175"]] } },
     dinner: { code:"NBO", city:"Nairobi, Kenya", edition:"Nairobi Curated Dinner · 25 March 2027",
       type:"Curated Dinner", name:"Nairobi Curated Dinner", cityShort:"Nairobi", title:"Nairobi Curated Dinner", when:"Thursday 25 March 2027", img:"images/book/nairobi.webp", format:"Evening · limited seats", from:150, heroNote:"Limited seats · first come, first served",
-      dates:"25 March 2027", tba:false, seatsLabel:"Seats", maxSeats:4, invitation:false, defaultProduct:"nbo-dinner",
+      dates:"25 March 2027", tba:false, vatRate:16, vatLabel:"Kenyan VAT", methods:["paypal","mpesa","link","invoice"], seatsLabel:"Seats", maxSeats:4, invitation:false, defaultProduct:"nbo-dinner",
       intro:"<b>The Nairobi Curated Dinner</b> on Thursday 25 March 2027 opens the Circuit's Kenya 2027 programme. Seats are limited and confirmed on a first come, first served basis. Venue details follow with your confirmation.",
       note:"Limited seats, first come, first served.",
       products:[
@@ -748,7 +818,7 @@ const CONFIG = {
 /* =================================== */
 
 const $ = s => document.querySelector(s);
-const money = n => n==null ? "—" : CONFIG.currency + " " + Number(n).toLocaleString("en-US");
+const money = n => n==null ? "—" : CONFIG.currency + " " + Number(n).toLocaleString("en-US",{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2});
 const seatsInput = $('#f-seats');
 let evKey = new URLSearchParams(location.search).get('event')==='dinner' ? 'dinner' : 'cpt';
 let selected = null;
@@ -802,6 +872,9 @@ function selectPass(id, scroll){
 }
 function currentSeats(){ return Math.max(1, Math.min(EV().maxSeats, parseInt(seatsInput.value)||1)); }
 function currentAmount(){ return selected ? selected.price*currentSeats() : 0; }
+function vatAmount(){ return Math.round(currentAmount()*EV().vatRate)/100; }
+function grossAmount(){ return Math.round((currentAmount()+vatAmount())*100)/100; }
+function amountLine(){ return money(grossAmount())+' incl. '+EV().vatRate+'% VAT ('+money(currentAmount())+' + VAT '+money(vatAmount())+')'; }
 function update(){
   const n = currentSeats(); seatsInput.value = n;
   $('#othersField').hidden = n < 2;
@@ -811,16 +884,16 @@ function update(){
   $('#lvPrice').textContent = money(selected && selected.price);
   $('#lvSeats').textContent = n;
   $('#lvDates').textContent = selected ? selected.dates : '—';
-  $('#lvTotal').textContent = selected ? money(currentAmount()) : '—';
+  $('#lvTotal').textContent = selected ? money(grossAmount()) : '—';
+  $('#lvVatK').textContent = 'VAT ' + EV().vatRate + '%';
+  $('#lvVat').textContent = selected ? money(vatAmount()) : '—';
+  $('#vatNote').textContent = 'Prices exclude VAT. ' + EV().vatLabel + ' at ' + EV().vatRate + '% is added at checkout.';
   $('#passField').value = label;
   $('#priceField').value = money(selected && selected.price) + ' excl. VAT' + (selected && selected.was ? ' (introductory rate, first 100 passes)' : '');
-  $('#totalField').value = selected ? money(currentAmount()) + ' (excl. VAT)' : '';
+  $('#totalField').value = selected ? amountLine() : '';
   $('#mbPass').textContent = label + ' · ' + n + ' seat' + (n>1?'s':'');
   $('#mbTotal').textContent = $('#lvTotal').textContent;
-  $('#submitBtn').textContent = CONFIG.onlinePayment ? 'Continue to secure payment →' : 'Confirm my booking →';
-  $('#payNote').innerHTML = CONFIG.onlinePayment
-    ? '<strong>Secure online payment</strong> · Pay in USD by PayPal or eligible debit / credit card.<br>Your payment is processed securely by PayPal.'
-    : '<strong>How payment works</strong> · We confirm your booking and email a secure payment link within one working day. VAT is added at the applicable rate.';
+  syncPayButtons();
 }
 function updateName(){
   const nm = ($('#f-first').value + ' ' + $('#f-last').value).trim();
@@ -839,7 +912,9 @@ function renderDeals(){
     <div class="phw"><div class="ph" style="background-image:url('${e.img}')" role="img" aria-label="${e.cityShort}"></div>
     <span class="badge">${e.type}</span>
     <div class="ph-copy"><span class="city">${e.cityShort}</span><span class="when">${e.when}</span>${e.dateNote?`<span class="tbc">${e.dateNote}</span>`:''}<span class="bar" aria-hidden="true"></span></div></div>
+    <div class="perf" aria-hidden="true"></div>
     <div class="info">
+      <div class="tix" aria-hidden="true"><span class="barcode"></span><span class="tix-no">${e.code}-2027 · Admit one</span></div>
       <div class="what"><b>${e.title}</b><span>${e.format} · prices excl. VAT</span></div>
       <div class="price"><span class="k">From</span><b>${e.from.toLocaleString('en-US')}</b><small>${CONFIG.currency}</small><em>${e.heroNote}</em></div>
       <a class="book" href="#access">Book your seat <span aria-hidden="true">→</span></a>
@@ -895,8 +970,9 @@ async function send(fields){
   data.set('_replyto', form.email.value.trim());
   data.set('_started', new Date(PAGE_OPENED).toISOString());
   data.set('promo_code', $('#f-promo').value.trim().toUpperCase());
+  data.set('vat_rate', EV().vatRate+'%'); data.set('vat_amount', money(vatAmount())); data.set('total_incl_vat', money(grossAmount()));
   Object.entries(fields).forEach(([k,v])=>data.set(k,v));
-  const res = await fetch(CONFIG.formspree,{method:'POST',body:data,headers:{Accept:'application/json'}});
+  const res = await fetch(CONFIG.formspreeBooking||CONFIG.formspree,{method:'POST',body:data,headers:{Accept:'application/json'}});
   if(!res.ok) throw new Error('Your booking could not be recorded. Please try again or email admin@philanthropicfoundation.net.');
 }
 function showDone(stamp,k,h,p){
@@ -910,21 +986,53 @@ function loadPayPal(){
     sc.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(CONFIG.paypalClientId)+'&currency='+encodeURIComponent(CONFIG.currency)+'&intent=capture';
     sc.onload=resolve; sc.onerror=()=>reject(new Error('PayPal could not be loaded.')); document.head.appendChild(sc); });
 }
-function orderPayload(){ return {event:evKey==='cpt'?'CPT-2027':'NBO-DINNER-2027',product:selected.id,seats:currentSeats(),day:selected.day?(dayVal()==='Day 2'?'day2':'day1'):'',promo:$('#f-promo').value.trim().toUpperCase(),ref:$('#refField').value||''}; }
+function orderPayload(){ return {event:evKey==='cpt'?'CPT-2027':'NBO-DINNER-2027',product:selected.id,seats:currentSeats(),day:selected.day?(dayVal()==='Day 2'?'day2':'day1'):'',promo:$('#f-promo').value.trim().toUpperCase(),vatRate:EV().vatRate,ref:$('#refField').value||''}; }
+
+function has(m){ return EV().methods.includes(m) && (CONFIG.workerReady || ['bank','invoice'].includes(m)); }
+function primaryMode(){ return has('paypal') ? 'paypal' : has('bank') ? 'bank' : 'confirm'; }
+function syncPayButtons(){
+  const mode = primaryMode();
+  $('#submitBtn').textContent = mode==='paypal' ? 'Continue to secure payment →' : mode==='bank' ? 'Continue to bank transfer →' : 'Confirm my booking →';
+  $('#payNote').innerHTML = mode==='paypal'
+    ? '<strong>Secure online payment</strong> · Pay in USD, VAT included, by PayPal or eligible debit / credit card.<br>Your payment is processed securely by PayPal.'
+    : mode==='bank'
+    ? '<strong>Bank transfer</strong> · You receive our bank details and a payment reference. International transfers take 3 to 5 working days to confirm.'
+    : '<strong>How payment works</strong> · We confirm your booking and email a secure payment link within one working day.';
+  $('#bankBtn').hidden = !(has('bank') && mode!=='bank');
+  $('#mpesaBtn').hidden = !has('mpesa');
+  $('#linkBtn').hidden = !has('link');
+  $('#invoiceBtn').hidden = !has('invoice');
+  const ps=document.getElementById('paypalStage'); if (ps && !ps.hidden && mode!=='paypal') ps.hidden = true;
+}
+function hideOptions(h){ ['#submitBtn','#bankBtn','#mpesaBtn','#linkBtn','#invoiceBtn','#payNote'].forEach(x=>{ if(h) $(x).hidden=true; }); if(!h) syncPayButtons(); }
+function newRef(){ const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let r=''; const a=new Uint32Array(6); crypto.getRandomValues(a); a.forEach(n=>r+=c[n%c.length]); return 'TAC-'+EV().code+'-'+r; }
 
 async function confirmBooking(){
   if(!validateRegistration()) return;
   btn.disabled=true; status.className='status'; status.textContent='Recording your booking…';
   try{
-    await send({payment_status:'BOOKED · PAYMENT LINK TO SEND', payment_provider:'Payment link (to be sent by the team)', amount_due:money(currentAmount())+' excl. VAT'});
+    await send({payment_status:'BOOKED · PAYMENT LINK TO SEND', payment_provider:'Payment link (to be sent by the team)', amount_due:amountLine()});
     showDone('BOOKED','Booking received','Your seat is held.','Thank you. We will email your confirmation and a secure payment link within one working day. Your seat is confirmed once payment is received.');
   }catch(err){ status.className='status err'; status.textContent=err.message; }
   finally{ btn.disabled=false; }
 }
+async function bankTransfer(){
+  if(!validateRegistration()) return;
+  const ref=newRef(), amt=money(grossAmount());
+  $('#bankBtn').disabled=true; btn.disabled=true; status.className='status'; status.textContent='Recording your booking…';
+  try{
+    await send({payment_status:'BANK TRANSFER PENDING', payment_provider:'Bank transfer · AfrAsia Bank (USD)', bank_reference:ref, amount_due:amountLine(),
+      _subject:$('#subjectField').value+' · BANK '+ref});
+    $('#bankRef').textContent=ref; $('#bankRef2').textContent=ref; $('#bankAmt').textContent=amt+' incl. '+EV().vatRate+'% VAT';
+    $('#doneBank').hidden=false;
+    showDone('PENDING','Bank transfer','Your seat is held.','Your booking is recorded with reference '+ref+'. Make the transfer using the details below. International transfers take time: please allow 3 to 5 working days for confirmation once your payment lands.');
+  }catch(err){ status.className='status err'; status.textContent=err.message; }
+  finally{ $('#bankBtn').disabled=false; btn.disabled=false; }
+}
 async function showPayPal(){
   if(!validateRegistration()) return;
-  $('#paypalTotal').textContent=money(currentAmount())+'.00';
-  paypalStage.hidden=false; btn.hidden=true; invoiceBtn.hidden=true;
+  $('#paypalTotal').textContent=money(grossAmount())+' incl. VAT';
+  paypalStage.hidden=false; hideOptions(true);
   status.textContent='Loading secure PayPal checkout…';
   try{
     await loadPayPal(); status.textContent='';
@@ -935,21 +1043,78 @@ async function showPayPal(){
       onApprove:async(data)=>{ status.textContent='Confirming payment securely…';
         const r=await fetch(CONFIG.paymentApi+'/capture-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderID:data.orderID})});
         const payment=await r.json(); if(!r.ok||payment.status!=='COMPLETED') throw new Error(payment.error||'Payment was not completed.');
-        await send({payment_status:payment.status, payment_provider:'PayPal', paypal_order_id:payment.orderID||'', paypal_capture_id:payment.captureID||'', amount_paid:CONFIG.currency+' '+(payment.amount||currentAmount())});
+        await send({payment_status:payment.status, payment_provider:'PayPal', paypal_order_id:payment.orderID||'', paypal_capture_id:payment.captureID||'', amount_paid:CONFIG.currency+' '+(payment.amount||grossAmount())+' incl. VAT', vat_rate:EV().vatRate+'%'});
         showDone('PAID','Payment confirmed','You’re in.','Your booking has been recorded. Keep your PayPal confirmation for your records; your African Circuit confirmation will follow by email.'); },
       onCancel:()=>{status.className='status err';status.textContent='Payment cancelled. Nothing was charged.';},
-      onError:err=>{console.error(err);status.className='status err';status.textContent='PayPal could not complete the payment. Please try again or request a corporate invoice.';}
+      onError:err=>{console.error(err);status.className='status err';status.textContent='PayPal could not complete the payment. Please try again or choose another payment option.';paypalStage.hidden=true;hideOptions(false);}
     }).render('#paypal-button-container');
-  }catch(err){ status.className='status err'; status.textContent=err.message; btn.hidden=false; invoiceBtn.hidden=false; paypalStage.hidden=true; }
+    const back=document.createElement('button'); back.type='button'; back.className='invoice-alt'; back.textContent='← Back to other payment options';
+    back.addEventListener('click',()=>{paypalStage.hidden=true;hideOptions(false);status.textContent='';}); paypalStage.appendChild(back);
+  }catch(err){ status.className='status err'; status.textContent=err.message; paypalStage.hidden=true; hideOptions(false); }
 }
-form.addEventListener('submit',e=>{e.preventDefault(); CONFIG.onlinePayment ? showPayPal() : confirmBooking();});
+form.addEventListener('submit',e=>{e.preventDefault(); const m=primaryMode(); m==='paypal'?showPayPal():m==='bank'?bankTransfer():confirmBooking();});
+$('#bankBtn').addEventListener('click',bankTransfer);
 invoiceBtn.addEventListener('click',async()=>{
   if(!validateRegistration()) return;
   status.textContent='Sending invoice request…'; invoiceBtn.disabled=true;
-  try{ await send({payment_status:'INVOICE REQUESTED', payment_provider:'Corporate invoice', amount_due:money(currentAmount())+' excl. VAT'});
+  try{ await send({payment_status:'INVOICE REQUESTED', payment_provider:'Corporate invoice', amount_due:amountLine()});
     showDone('REQUESTED','Invoice requested','Request received.','We will send the corporate invoice and payment instructions by email.');
   }catch(err){status.className='status err';status.textContent=err.message;} finally{invoiceBtn.disabled=false;}
 });
+
+/* ---------- M-Pesa (Trademark Hotel till) and hotel payment link: need the payment Worker ---------- */
+const mpesaStage=$('#mpesaStage'), mpesaInput=$('#f-mpesa'), mpesaConfirm=$('#mpesaConfirm');
+const kes = n => 'KES ' + Number(n).toLocaleString('en-US');
+let mpesaQuote=null;
+async function showMpesa(){
+  if(!validateRegistration()) return;
+  status.className='status'; status.textContent='Calculating your M-Pesa amount…';
+  try{
+    const r=await fetch(CONFIG.paymentApi+'/mpesa-quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(orderPayload())});
+    const q=await r.json();
+    if(!r.ok||!q.ok) throw new Error(q.error||'Could not calculate the M-Pesa amount.');
+    if(q.overLimit) throw new Error('This total is above the M-Pesa limit of '+kes(q.maxKes)+' per payment. Please request a hotel payment link or a corporate invoice instead.');
+    mpesaQuote=q;
+    $('#mpesaTotal').textContent=kes(q.kesTotal); $('#mpesaAmt').textContent=kes(q.kesTotal); $('#mpesaTill').textContent=q.till;
+    $('#mpesaBreak').textContent='USD '+q.usd+' at KES '+q.kesRate+' = '+kes(q.kesBase)+', plus '+q.vatPercent+'% VAT '+kes(q.kesVat);
+    status.textContent=''; paypalStage.hidden=true; mpesaStage.hidden=false; hideOptions(true);
+    mpesaStage.scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(err){ status.className='status err'; status.textContent=err.message; }
+}
+async function confirmMpesa(){
+  const code=mpesaInput.value.trim().toUpperCase().replace(/\s+/g,'');
+  if(!/^[A-Z0-9]{10}$/.test(code)){ status.className='status err'; status.textContent='Please enter the 10-character M-Pesa code from your confirmation SMS.'; mpesaInput.classList.add('bad'); mpesaInput.focus(); return; }
+  mpesaInput.classList.remove('bad');
+  if(!validateRegistration()) return;
+  mpesaConfirm.disabled=true; status.className='status'; status.textContent='Recording your M-Pesa booking…';
+  try{
+    const body={...orderPayload(), mpesaCode:code, expectedKes:mpesaQuote?mpesaQuote.kesTotal:'', name:(form.first_name.value+' '+form.last_name.value).trim(), email:form.email.value.trim(), organisation:form.organisation.value.trim(), phone:form.phone.value.trim()};
+    const r=await fetch(CONFIG.paymentApi+'/mpesa-booking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const out=await r.json(); if(!r.ok||!out.ok) throw new Error(out.error||'Could not record the M-Pesa booking.');
+    try{ await send({payment_status:'M-PESA PENDING VERIFICATION', payment_provider:'M-Pesa · Trademark till '+out.till, mpesa_code:out.code, amount_paid:kes(out.kesTotal)+' (incl. VAT '+kes(out.kesVat)+') · USD '+out.usd, hotel_notified:out.emailSent?'Yes, automatic email sent':'NO: email the hotel manually'}); }catch(e){ console.error('Formspree copy failed',e); }
+    showDone('PENDING','M-Pesa payment received','Almost there.','We have your M-Pesa code '+out.code+' for '+kes(out.kesTotal)+'. Trademark Hotel will verify the payment, and your confirmation will follow by email.');
+  }catch(err){ status.className='status err'; status.textContent=err.message; }
+  finally{ mpesaConfirm.disabled=false; }
+}
+async function requestLink(){
+  if(!validateRegistration()) return;
+  $('#linkBtn').disabled=true; status.className='status'; status.textContent='Sending your payment link request…';
+  try{
+    const body={...orderPayload(), name:(form.first_name.value+' '+form.last_name.value).trim(), email:form.email.value.trim(), organisation:form.organisation.value.trim(), phone:form.phone.value.trim()};
+    const r=await fetch(CONFIG.paymentApi+'/hotel-link-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const out=await r.json(); if(!r.ok||!out.ok) throw new Error(out.error||'Could not send the payment link request.');
+    try{ await send({payment_status:'HOTEL PAYMENT LINK REQUESTED', payment_provider:'Trademark Hotel payment link', amount_paid:'Quoted: USD '+out.usdWithVat+' incl. VAT (ticket USD '+out.usd+'), or '+kes(out.kesTotal), hotel_notified:out.emailSent?'Yes, automatic email sent':'NO: email the hotel manually'}); }catch(e){ console.error('Formspree copy failed',e); }
+    showDone('REQUESTED','Payment link requested','Request received.','Trademark Hotel will email you a secure payment link. Your seat is confirmed once the payment is received.');
+  }catch(err){ status.className='status err'; status.textContent=err.message; }
+  finally{ $('#linkBtn').disabled=false; }
+}
+$('#mpesaBtn').addEventListener('click',showMpesa);
+$('#linkBtn').addEventListener('click',requestLink);
+mpesaConfirm.addEventListener('click',confirmMpesa);
+mpesaInput.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); confirmMpesa(); } });
+$('#mpesaBack').addEventListener('click',()=>{ mpesaStage.hidden=true; hideOptions(false); status.className='status'; status.textContent=''; });
+document.addEventListener('click',e=>{ const c=e.target.closest('.copy'); if(!c) return; const t=$(c.dataset.copy).textContent.trim();
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{c.textContent='Copied';setTimeout(()=>c.textContent='Copy',1500);}).catch(()=>{}); });
 
 const menuBtn=$('.menu-btn'), navEl=$('#primaryNav');
 menuBtn.addEventListener('click',()=>{const o=navEl.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
