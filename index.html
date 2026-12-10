@@ -2650,6 +2650,15 @@ partnerToggle.addEventListener('click', () => {
 .tac-rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .tac-rv.in{opacity:1;transform:none}
 
+
+/* calm scroll: conference tone */
+.tac-line{opacity:1!important;transform:none!important;animation:none!important}
+.pillar.tac-pop,.pa-margin-question span.tac-pop{opacity:0;transform:translateY(10px)}
+.pillar.tac-pop.in,.pa-margin-question span.tac-pop.in{animation:tacFade .5s ease forwards}
+@keyframes tacFade{to{opacity:1;transform:none}}
+.tac-rv{transform:translateY(12px)!important;transition:opacity .45s ease,transform .5s ease!important}
+.tac-rv.in{transform:none!important}
+.tac-wipe{display:none!important}
 @media (prefers-reduced-motion:reduce){
   .tac-intro,.tac-wipe{display:none!important}
   .tac-pop,.tac-line,.tac-rv,.tac-node{opacity:1!important;transform:none!important;animation:none!important}
@@ -2759,7 +2768,7 @@ partnerToggle.addEventListener('click', () => {
   function stickers() {
     const pillars = [...document.querySelectorAll('.pillar')], qs = [...document.querySelectorAll('.pa-margin-question span')];
     [...pillars, ...qs].forEach(el => el.classList.add('tac-pop'));
-    io([...new Set([...pillars, ...qs].map(e => e.parentElement))], par => par.querySelectorAll('.tac-pop').forEach((s, i) => setTimeout(() => s.classList.add('in'), i * 180)));
+    io([...new Set([...pillars, ...qs].map(e => e.parentElement))], par => par.querySelectorAll('.tac-pop').forEach((s, i) => setTimeout(() => s.classList.add('in'), i * 90)));
     if (reduce) return;
     const nums = [...document.querySelectorAll('.pt-stats strong')].filter(s => /^\d+\+?$/.test(s.textContent.trim()));
     io(nums, s => { const m = s.textContent.trim().match(/^(\d+)(\+?)$/), to = +m[1], t0 = performance.now();
@@ -2794,15 +2803,404 @@ partnerToggle.addEventListener('click', () => {
   function reveals() {
     if (reduce) return;
     const els = [...document.querySelectorAll('.circuit-item, .pt-card, .gl-item, .speaker, article.card, .tcard')].slice(0, 120);
-    els.forEach((el, i) => { el.classList.add('tac-rv'); el.style.transitionDelay = (i % 4) * 70 + 'ms' });
+    els.forEach((el, i) => { el.classList.add('tac-rv'); el.style.transitionDelay = (i % 4) * 40 + 'ms' });
     io(els, el => el.classList.add('in'));
-    setTimeout(() => els.forEach(el => el.classList.add('in')), 5000);       // safety net
+    setTimeout(() => els.forEach(el => el.classList.add('in')), 2500);       // safety net
     new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.classList?.contains('gl-item')) { n.classList.add('tac-rv'); io([n], x => x.classList.add('in')) } })))
       .observe(document.body, {childList: true, subtree: true});
   }
 
-  headlines(); route(); stickers(); pathwayBand(); signOff(); reveals(); wipes(); intro();
+  headlines(); route(); stickers(); pathwayBand(); signOff(); reveals();
 })();
 </script>
 <!-- ============ end African Circuit spice layer ============ -->
+<!-- ============ The African Circuit · UX: film hero, find-your-place matcher, speaker wall ============ -->
+<style id="tac-ux-css">
+/* film hero: the Circuit film plays in the hero photo frame */
+.hero .institutional-photo video.tac-hero-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;z-index:0;background:#16272c}
+.tac-sound{position:absolute;z-index:3;top:clamp(16px,2.4vw,40px);right:clamp(16px,2.4vw,40px);display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.55);background:rgba(10,24,30,.45);color:#fff;border-radius:999px;padding:8px 14px;font:700 11px Arial,sans-serif;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(6px)}
+.tac-sound:hover{background:#187F78;border-color:#187F78}
+.tac-sound i{width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+
+/* find your place */
+.tac-match{background:#187F78;color:#fff;padding:clamp(56px,7vw,100px) 0}
+.tac-match .w{width:min(1400px,100%);margin:auto;padding:0 clamp(24px,4.2vw,80px)}
+.tac-match-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:34px}
+.tac-match-head h2{margin:0;font:900 clamp(40px,5vw,78px)/1 Archivo,"Arial Black",Arial,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+.tac-match-head h2 span{display:inline-block;background:#fff;color:#16272c;padding:.06em .22em;border-radius:.1em;margin:.06em 0}
+.tac-match-head h2 span.t{color:#187F78}
+.tac-match-head p{max-width:420px;margin:0;font:16px/1.6 Arial,sans-serif;opacity:.9}
+.tac-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tac-step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:22px;transition:opacity .3s}
+.tac-step.locked{opacity:.38;pointer-events:none}
+.tac-step b{display:flex;align-items:center;gap:10px;font:700 12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+.tac-step b em{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:#187F78;letter-spacing:0}
+.tac-opts{display:flex;flex-wrap:wrap;gap:8px}
+.tac-opts button{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;padding:10px 14px;font:600 13px Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.tac-opts button:hover{background:rgba(255,255,255,.16)}
+.tac-opts button[aria-pressed=true]{background:#fff;color:#16272c;border-color:#fff}
+.tac-result{margin-top:18px;background:#fff;color:#16272c;border-radius:18px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,60px);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.tac-result.on{opacity:1;transform:none}
+.tac-result[hidden]{display:none}
+.tac-result small{display:block;font:700 11px Arial,sans-serif;letter-spacing:.14em;color:#187F78;text-transform:uppercase;margin-bottom:10px}
+.tac-result h3{margin:0 0 10px;font:800 clamp(26px,2.6vw,40px)/1.05 Archivo,Arial,sans-serif;letter-spacing:-.02em}
+.tac-result p{margin:0 0 14px;font:15px/1.6 Arial,sans-serif;color:#425059}
+.tac-result ul{margin:0 0 20px;padding:0;list-style:none;font:14px/1.5 Arial,sans-serif}
+.tac-result li{padding:8px 0;border-top:1px solid #e4e1d8}
+.tac-result li b{color:#187F78}
+.tac-cta{display:flex;gap:12px;flex-wrap:wrap}
+.tac-cta a{display:inline-block;border-radius:999px;padding:14px 22px;font:700 14px Arial,sans-serif}
+.tac-cta a.p{background:#16272c;color:#fff}.tac-cta a.s{border:1px solid #16272c;color:#16272c}
+.tac-meet{display:grid;gap:10px;align-content:start}
+.tac-meet button{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;text-align:left;border:1px solid #e4e1d8;background:#faf8f2;border-radius:12px;padding:8px;cursor:pointer;font:inherit;color:inherit}
+.tac-meet button:hover{border-color:#187F78}
+.tac-meet img{width:64px;height:64px;object-fit:cover;border-radius:8px;filter:grayscale(1)}
+.tac-meet button:hover img{filter:none}
+.tac-meet strong{display:block;font:700 14px Arial,sans-serif}
+.tac-meet span{display:block;font:12px/1.4 Arial,sans-serif;color:#66707c}
+.tac-reset{background:none;border:0;color:#fff;text-decoration:underline;font:13px Arial,sans-serif;cursor:pointer;margin-top:14px}
+@media(max-width:900px){.tac-steps{grid-template-columns:1fr}.tac-result{grid-template-columns:1fr}}
+
+/* speaker wall */
+.tac-wall-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 22px}
+.tac-wall-bar button{border:1px solid #16272c;background:transparent;color:#16272c;border-radius:999px;padding:9px 16px;font:600 13px Arial,sans-serif;cursor:pointer}
+.tac-wall-bar button[aria-pressed=true]{background:#16272c;color:#fff}
+.tac-wall-bar input{margin-left:auto;min-width:240px;border:1px solid #c9c5ba;background:#fff;border-radius:999px;padding:10px 16px;font:14px Arial,sans-serif}
+.tac-wall-count{font:12px Arial,sans-serif;color:#66707c;letter-spacing:.06em}
+#people .compact-lineup>summary{display:none}
+#people .compact-lineup{margin:0}
+#people .speaker-card{transition:transform .25s,box-shadow .25s}
+#people .speaker-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45);position:relative;z-index:1}
+#people .speaker-photo img{transition:filter .35s,transform .5s}
+#people .speaker-card:hover .speaker-photo img{filter:none;transform:scale(1.04)}
+#people .speaker-card:hover .speaker-photo::after{opacity:1}
+#people .speaker-card.tac-hide,#people .tac-hide-group{display:none!important}
+.tac-more{display:block;margin:22px auto 0;border:1px solid #16272c;background:#fff;color:#16272c;border-radius:999px;padding:13px 24px;font:700 14px Arial,sans-serif;cursor:pointer}
+.tac-more:hover{background:#16272c;color:#fff}
+.tac-edition-tag{display:block;margin:28px 0 10px;font:700 11px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#187F78}
+@media(max-width:700px){.tac-wall-bar input{margin-left:0;width:100%}}
+@media (prefers-reduced-motion:reduce){#people .speaker-card,#people .speaker-photo img,.tac-result{transition:none}}
+</style>
+<script id="tac-ux-js">
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ---------- 1. film hero (replaces the opening splash) ---------- */
+  const frame = $('.hero .institutional-photo');
+  if (frame) {
+    const img = frame.querySelector('img');
+    const v = document.createElement('video');
+    v.className = 'tac-hero-film'; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = !reduce;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('preload', 'metadata');
+    if (img) v.poster = img.currentSrc || img.src;
+    ['media/african-circuit-film.mp4', 'african-circuit-film.mp4', 'videos/african-circuit-film.mp4'].forEach(src => {
+      const s = document.createElement('source'); s.src = src; s.type = 'video/mp4'; v.appendChild(s);
+    });
+    let ok = false;
+    v.addEventListener('loadeddata', () => { ok = true; if (img) img.style.visibility = 'hidden' });
+    frame.insertBefore(v, frame.firstChild);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tac-sound';
+    b.innerHTML = '<i></i><span>Watch with sound</span>';
+    b.addEventListener('click', () => {
+      if (!ok) return;
+      if (v.muted) { v.muted = false; v.currentTime = 0; v.loop = false; v.play(); b.querySelector('span').textContent = 'Mute' }
+      else { v.muted = true; v.loop = true; b.querySelector('span').textContent = 'Watch with sound' }
+    });
+    v.addEventListener('ended', () => { v.muted = true; v.loop = true; v.play(); b.querySelector('span').textContent = 'Watch with sound' });
+    frame.appendChild(b);
+    if (reduce) b.querySelector('span').textContent = 'Play the film';
+    new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) v.pause(); else if (!reduce || !v.muted) v.play().catch(() => {}) }), {threshold: .2}).observe(v);
+  }
+
+  /* ---------- 2. speaker wall: both 2026 line-ups as one filterable wall ---------- */
+  const people = $('#people');
+  let cards = [];
+  if (people) {
+    const groups = [{key: 'nairobi', label: 'Nairobi 2026', box: $('#nairobi-speakers', people)?.querySelector('details') || $('details', people)},
+                    {key: 'mauritius', label: 'Mauritius 2026', box: $('#mauritius-speakers', people)}].filter(g => g.box);
+    groups.forEach(g => {
+      g.box.open = true;
+      const tag = document.createElement('span'); tag.className = 'tac-edition-tag'; tag.textContent = g.label;
+      g.box.insertBefore(tag, g.box.firstChild.nextSibling);
+      $$('.speaker-card', g.box).forEach(c => { c.dataset.edition = g.key; cards.push(c) });
+    });
+    const first = groups[0] && (groups[0].box.closest('#nairobi-speakers') || groups[0].box);
+    if (first && cards.length) {
+      const bar = document.createElement('div'); bar.className = 'tac-wall-bar';
+      bar.innerHTML = `<button type="button" data-f="all" aria-pressed="true">All speakers</button>
+        ${groups.map(g => `<button type="button" data-f="${g.key}" aria-pressed="false">${g.label}</button>`).join('')}
+        <input type="search" placeholder="Search a name, title or institution" aria-label="Search speakers">
+        <span class="tac-wall-count"></span>`;
+      first.parentNode.insertBefore(bar, first);
+      const more = document.createElement('button'); more.type = 'button'; more.className = 'tac-more';
+      people.querySelector('.wrap')?.appendChild(more);
+      let filter = 'all', q = '', expanded = false; const LIMIT = 12;
+      const apply = () => {
+        const hits = cards.filter(c => (filter === 'all' || c.dataset.edition === filter) && (!q || c.textContent.toLowerCase().includes(q)));
+        const show = expanded || q ? hits : hits.slice(0, LIMIT);
+        cards.forEach(c => c.classList.toggle('tac-hide', !show.includes(c)));
+        groups.forEach(g => g.box.classList.toggle('tac-hide-group', !show.some(c => c.dataset.edition === g.key)));
+        bar.querySelector('.tac-wall-count').textContent = `${hits.length} speaker${hits.length === 1 ? '' : 's'}`;
+        more.hidden = q || hits.length <= LIMIT;
+        more.textContent = expanded ? 'Show fewer' : `Show all ${hits.length} speakers`;
+      };
+      bar.addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return;
+        filter = b.dataset.f; $$('button[data-f]', bar).forEach(x => x.setAttribute('aria-pressed', String(x === b))); expanded = false; apply() });
+      bar.querySelector('input').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); apply() });
+      more.addEventListener('click', () => { expanded = !expanded; apply(); if (!expanded) people.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}) });
+      apply();
+    }
+  }
+
+  /* ---------- 3. find your place ---------- */
+  const anchor = $('#editions') || $('#people');
+  if (!anchor) return;
+  const ROLES = [
+    ['dfi', 'Development finance institution'], ['investor', 'Institutional investor / pension fund'], ['fund', 'Fund manager · PE · family office'],
+    ['bank', 'Bank / financial institution'], ['gov', 'Government / regulator'], ['sponsor', 'Corporate · project developer · SME'], ['adviser', 'Adviser · legal · fund services']];
+  const MARKETS = [['mu', 'Mauritius'], ['ke', 'Kenya'], ['za', 'South Africa'], ['ma', 'Morocco'], ['eg', 'Egypt']];
+  const GOALS = [['capital', 'Capital & co-investment'], ['deals', 'Deal flow & projects'], ['policy', 'Policy & regulation'], ['partners', 'Partners & introductions']];
+  const EDITION = {
+    za: {t: 'Cape Town Assembly', d: 'Mid-February 2027 · bookings open', book: true},
+    ke: {t: 'Nairobi Curated Dinner', d: '18 March 2027 · bookings open', book: true},
+    mu: {t: 'Cape Town Assembly', d: 'The Mauritius flagship ran in September 2026. Next stop: Cape Town, mid-February 2027.', book: true},
+    ma: {t: 'Casablanca edition', d: 'Announced. Join the network to hear first; meanwhile, Cape Town opens the 2027 Circuit.', book: false},
+    eg: {t: 'Cairo, on the Circuit', d: 'Egypt is one of our five markets. Join the network for Cairo news; Cape Town opens the 2027 Circuit.', book: false}};
+  const MEMBER = r => ['sponsor'].includes(r)
+    ? {t: 'SME or mid-sized membership', d: 'US$50 or US$200 a year · 50% or 30% off conference tickets'}
+    : r === 'adviser' ? {t: 'Mid-sized or institutional membership', d: 'US$200 or US$500 a year · curated introductions across five markets'}
+    : {t: 'Institutional membership', d: 'US$500 a year · priority strategic introductions · 20% off conference tickets'};
+  const GOALTXT = {
+    capital: 'Curated meetings with sponsors whose projects fit your mandate, and co-investors in the room.',
+    deals: 'Introductions to capital allocators and DFIs ready to discuss pipeline: come with an opportunity, leave with a deal pathway.',
+    policy: 'Sessions where regulators, DFIs and investors work through what blocks deployment.',
+    partners: 'A seat at the curated tables where the Circuit makes its introductions.'};
+  const KEYS = {
+    dfi: /development|dfi|afreximbank|tdb|african legal support|kfw|proparco|ifc|bank group/i,
+    investor: /pension|social security|investment officer|cio|asset management|insurance/i,
+    fund: /fund|capital|equity|partners|family office|investment/i,
+    bank: /bank|financial|caia|cisi|securities/i,
+    gov: /government|ministry|authority|commission|regulat|central bank|board of investment|council/i,
+    sponsor: /founder|ceo|chairman|group|managing director|director/i,
+    adviser: /legal|advis|law|consult|services|audit|kasib/i};
+
+  const sec = document.createElement('section'); sec.className = 'tac-match'; sec.id = 'find-your-place';
+  sec.setAttribute('aria-label', 'Find your place on the Circuit');
+  const opts = (arr, k) => arr.map(([v, l]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="false">${l}</button>`).join('');
+  sec.innerHTML = `<div class="w">
+    <div class="tac-match-head"><h2><span>Find your</span><br><span class="t">place.</span></h2>
+      <p>Three taps. We’ll point you to the right edition, the right way in, and the people you’d meet in the room.</p></div>
+    <div class="tac-steps">
+      <div class="tac-step" data-step="role"><b><em>1</em>I am</b><div class="tac-opts">${opts(ROLES, 'role')}</div></div>
+      <div class="tac-step locked" data-step="market"><b><em>2</em>My market</b><div class="tac-opts">${opts(MARKETS, 'market')}</div></div>
+      <div class="tac-step locked" data-step="goal"><b><em>3</em>I’m looking for</b><div class="tac-opts">${opts(GOALS, 'goal')}</div></div>
+    </div>
+    <div class="tac-result" hidden aria-live="polite"></div>
+    <button type="button" class="tac-reset" hidden>Start again</button></div>`;
+  anchor.parentNode.insertBefore(sec, anchor);
+  const pick = {};
+  const res = $('.tac-result', sec), reset = $('.tac-reset', sec);
+  const order = ['role', 'market', 'goal'];
+  const render = () => {
+    const e = EDITION[pick.market], m = MEMBER(pick.role);
+    const rx = KEYS[pick.role];
+    let meet = cards.filter(c => rx.test(c.textContent));
+    if (pick.market === 'ke') meet.sort((a, b) => (b.dataset.edition === 'nairobi') - (a.dataset.edition === 'nairobi'));
+    if (pick.market === 'mu') meet.sort((a, b) => (b.dataset.edition === 'mauritius') - (a.dataset.edition === 'mauritius'));
+    if (meet.length < 3) meet = meet.concat(cards.filter(c => !meet.includes(c))); meet = meet.slice(0, 3);
+    res.innerHTML = `<div>
+        <small>Your edition</small><h3>${e.t}</h3><p>${e.d}</p>
+        <ul><li><b>What you’ll get:</b> ${GOALTXT[pick.goal]}</li>
+            <li><b>Year-round:</b> ${m.t}: ${m.d}.</li></ul>
+        <div class="tac-cta">${e.book ? `<a class="p" href="book.html">Book ${e.t} →</a>` : `<a class="p" href="membership.html">Join the network →</a>`}
+          <a class="s" href="membership.html">See membership</a></div></div>
+      <div class="tac-meet"><small>People you’d meet</small>
+        ${meet.map((c, i) => { const im = c.querySelector('img'), n = c.querySelector('h3')?.textContent || '', t = c.querySelector('.speaker-title')?.textContent || '';
+          return `<button type="button" data-i="${cards.indexOf(c)}"><img alt="" src="${im ? (im.currentSrc || im.src) : ''}"><span><strong>${n}</strong><span>${t}</span></span></button>` }).join('')}
+      </div>`;
+    res.hidden = false; requestAnimationFrame(() => res.classList.add('on')); reset.hidden = false;
+    $$('.tac-meet button', res).forEach(b => b.addEventListener('click', () => {
+      const c = cards[+b.dataset.i]; const open = c && c.querySelector('.speaker-open');
+      if (open) open.click(); else c && c.scrollIntoView({behavior: 'smooth', block: 'center'});
+    }));
+  };
+  sec.addEventListener('click', ev => {
+    const b = ev.target.closest('.tac-opts button'); if (!b) return;
+    const k = b.dataset.k; pick[k] = b.dataset.v;
+    $$(`button[data-k="${k}"]`, sec).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const next = order[order.indexOf(k) + 1];
+    if (next) $(`.tac-step[data-step="${next}"]`, sec).classList.remove('locked');
+    if (order.every(o => pick[o])) render();
+  });
+  reset.addEventListener('click', () => {
+    order.forEach(o => delete pick[o]); $$('.tac-opts button', sec).forEach(x => x.setAttribute('aria-pressed', 'false'));
+    $$('.tac-step', sec).forEach((s, i) => s.classList.toggle('locked', i > 0)); res.hidden = true; res.classList.remove('on'); reset.hidden = true;
+  });
+})();
+</script>
+<!-- ============ end UX ============ -->
+<!-- ============ The African Circuit · Request a meeting (with purpose) ============ -->
+<style id="tac-meet-css">
+.tac-req{display:inline-flex;align-items:center;gap:8px;border:1px solid #187F78;background:#187F78;color:#fff;border-radius:999px;padding:11px 18px;font:700 13px Arial,sans-serif;cursor:pointer}
+.tac-req:hover{background:#16272c;border-color:#16272c}
+.tac-req.ghost{background:transparent;color:#187F78}
+.tac-req.ghost:hover{background:#187F78;color:#fff}
+.tac-req.mini{padding:6px 11px;font-size:11px;margin-top:6px}
+.tac-meet .tac-req.mini{display:inline-flex;grid-template-columns:none;justify-self:start;margin:-4px 0 6px 78px;border:1px solid #187F78;border-radius:999px;background:transparent;color:#187F78;padding:6px 12px}
+.tac-meet .tac-req.mini:hover{background:#187F78;color:#fff}
+#tacMeet{width:min(640px,calc(100% - 28px));max-height:calc(100vh - 40px);border:0;border-radius:18px;padding:0;color:#16272c;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#tacMeet::backdrop{background:rgba(6,20,26,.62)}
+#tacMeet form{padding:clamp(22px,3.4vw,38px);font:14px/1.5 Arial,sans-serif}
+#tacMeet .x{position:absolute;top:14px;right:16px;border:0;background:#f1efe8;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+#tacMeet small.k{display:block;font:700 11px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#187F78;margin-bottom:8px}
+#tacMeet h3{margin:0 0 6px;font:800 clamp(24px,3vw,34px)/1.05 Archivo,Arial,sans-serif;letter-spacing:-.02em}
+#tacMeet .sub{margin:0 0 20px;color:#5b6770}
+#tacMeet fieldset{border:0;padding:0;margin:0 0 18px}
+#tacMeet legend{font:700 13px Arial,sans-serif;margin-bottom:10px}
+#tacMeet .chips{display:flex;flex-wrap:wrap;gap:8px}
+#tacMeet .chips label{cursor:pointer}
+#tacMeet .chips input{position:absolute;opacity:0;pointer-events:none}
+#tacMeet .chips span{display:inline-block;border:1px solid #cfcabd;border-radius:999px;padding:9px 14px;font:600 13px Arial,sans-serif;transition:background .15s,color .15s,border-color .15s}
+#tacMeet .chips input:checked+span{background:#16272c;color:#fff;border-color:#16272c}
+#tacMeet .chips input:focus-visible+span{outline:2px solid #187F78;outline-offset:2px}
+#tacMeet .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#tacMeet label.f{display:block;font:700 12px Arial,sans-serif;margin-bottom:5px}
+#tacMeet input[type=text],#tacMeet input[type=email],#tacMeet select,#tacMeet textarea{width:100%;box-sizing:border-box;border:1px solid #cfcabd;border-radius:10px;padding:11px 12px;font:14px Arial,sans-serif;background:#fff;color:#16272c}
+#tacMeet textarea{min-height:84px;resize:vertical}
+#tacMeet .with{display:flex;align-items:center;gap:12px;background:#f6f3ea;border-radius:12px;padding:10px;margin-bottom:18px}
+#tacMeet .with img{width:52px;height:52px;border-radius:8px;object-fit:cover}
+#tacMeet .with strong{display:block}
+#tacMeet .with span{font-size:12px;color:#5b6770}
+#tacMeet .fine{font-size:11px;color:#7a858c;margin:12px 0 18px}
+#tacMeet .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#tacMeet .msg{margin-top:12px;font-size:13px;color:#a33}
+#tacMeet .done{padding:clamp(26px,4vw,44px);font:15px/1.6 Arial,sans-serif}
+#tacMeet .done a{display:inline-block;margin-top:14px;background:#16272c;color:#fff;border-radius:999px;padding:13px 20px;font:700 14px Arial,sans-serif}
+.tac-hp{position:absolute!important;left:-9999px!important}
+@media(max-width:560px){#tacMeet .grid{grid-template-columns:1fr}}
+</style>
+<script id="tac-meet-js">
+(() => {
+  const ENDPOINT = 'https://formspree.io/f/xeaoklgq';                 // the Circuit's existing form inbox
+  const PURPOSES = ['Co-investment', 'Present a project', 'Raise capital', 'Policy & regulation', 'Partnership', 'Market entry'];
+  const EDITIONS = ['Cape Town Assembly · mid-February 2027', 'Nairobi Curated Dinner · 18 March 2027', 'Either edition'];
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+  /* ---- booking page: carry a saved request into "Notes (… meeting requests)" ---- */
+  const notes = document.querySelector('textarea[name="notes"]');
+  if (notes) {
+    try {
+      const r = JSON.parse(localStorage.getItem('tac-meeting') || 'null');
+      if (r && !notes.value) notes.value = `Meeting request: ${r.with} · Purpose: ${r.purpose}${r.note ? ' · ' + r.note : ''}`;
+    } catch (e) {}
+    return;
+  }
+
+  /* ---- the request dialog ---- */
+  const dlg = document.createElement('dialog'); dlg.id = 'tacMeet'; dlg.setAttribute('aria-labelledby', 'tacMeetTitle');
+  document.body.appendChild(dlg);
+  const open = (who = {}) => {
+    const name = who.name || '';
+    dlg.innerHTML = `<button class="x" type="button" aria-label="Close">×</button>
+    <form novalidate>
+      <small class="k">Request a meeting</small>
+      <h3 id="tacMeetTitle">${name ? 'Meet ' + esc(name) : 'A curated meeting'}</h3>
+      <p class="sub">${name ? 'Tell us why, and the Circuit team will propose a slot at the edition.' : 'Tell us who you want to meet and why. The Circuit team curates the right table for you.'}</p>
+      ${name ? `<div class="with">${who.img ? `<img alt="" src="${esc(who.img)}">` : ''}<div><strong>${esc(name)}</strong><span>${esc(who.title || '')}</span></div></div>` : ''}
+      <fieldset><legend>Purpose of the meeting *</legend><div class="chips">
+        ${PURPOSES.map((p, i) => `<label><input type="radio" name="purpose" value="${p}" ${who.purpose === p ? 'checked' : ''} required><span>${p}</span></label>`).join('')}
+      </div></fieldset>
+      <label class="f" for="tm-note">What should come out of it?</label>
+      <textarea id="tm-note" name="note" maxlength="500" placeholder="e.g. Discuss co-financing for a 40 MW solar project in Kenya"></textarea>
+      ${name ? '' : `<label class="f" for="tm-who" style="margin-top:12px">Who would you like to meet?</label>
+      <input type="text" id="tm-who" name="who" maxlength="160" placeholder="A person, an institution or a type of investor">`}
+      <div style="margin-top:12px"><label class="f" for="tm-ed">Edition</label>
+        <select id="tm-ed" name="edition">${EDITIONS.map(e => `<option${who.edition && e.startsWith(who.edition) ? ' selected' : ''}>${e}</option>`).join('')}</select></div>
+      <div class="grid" style="margin-top:12px">
+        <div><label class="f" for="tm-n">Your name *</label><input type="text" id="tm-n" name="name" required maxlength="120" autocomplete="name"></div>
+        <div><label class="f" for="tm-o">Organisation *</label><input type="text" id="tm-o" name="organisation" required maxlength="160" autocomplete="organization"></div>
+        <div><label class="f" for="tm-r">Your role</label><input type="text" id="tm-r" name="role" maxlength="120" autocomplete="organization-title"></div>
+        <div><label class="f" for="tm-e">Work email *</label><input type="email" id="tm-e" name="email" required maxlength="160" autocomplete="email"></div>
+      </div>
+      <input class="tac-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="fine">Requests are reviewed by the Circuit team; a meeting is confirmed only once both sides agree. We use these details to arrange the meeting and contact you about it.</p>
+      <div class="row"><button class="tac-req" type="submit">Send request →</button><button class="tac-req ghost" type="button" data-cancel>Cancel</button></div>
+      <p class="msg" role="alert" hidden></p>
+    </form>`;
+    const f = dlg.querySelector('form'), msg = dlg.querySelector('.msg');
+    dlg.querySelector('.x').onclick = dlg.querySelector('[data-cancel]').onclick = () => dlg.close();
+    f.addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const d = Object.fromEntries(new FormData(f));
+      if (!d.purpose) { msg.hidden = false; msg.textContent = 'Please choose the purpose of the meeting.'; return }
+      if (!d.name || !d.organisation || !/^\S+@\S+\.\S+$/.test(d.email || '')) { msg.hidden = false; msg.textContent = 'Please add your name, organisation and a valid work email.'; return }
+      const withWho = name || d.who || 'Curated by the Circuit team';
+      const payload = {_subject: `Meeting request · ${withWho} · ${d.purpose}`, type: 'Meeting request', meet_with: withWho, purpose: d.purpose,
+        outcome: d.note, edition: d.edition, name: d.name, organisation: d.organisation, role: d.role, email: d.email, _gotcha: d._gotcha, page: location.href};
+      const btn = f.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
+      try { localStorage.setItem('tac-meeting', JSON.stringify({with: withWho, purpose: d.purpose, note: d.note})) } catch (e) {}
+      try {
+        const r = await fetch(ENDPOINT, {method: 'POST', headers: {'Accept': 'application/json', 'Content-Type': 'application/json'}, body: JSON.stringify(payload)});
+        if (!r.ok) throw new Error(r.status);
+        const book = !/Either/.test(d.edition) || true;
+        dlg.innerHTML = `<button class="x" type="button" aria-label="Close">×</button><div class="done"><small class="k" style="font:700 11px Arial;letter-spacing:.14em;color:#187F78">Request sent</small>
+          <h3 style="margin:6px 0 10px">We’ve got it.</h3>
+          <p>Your request to meet <b>${esc(withWho)}</b> for <b>${esc(d.purpose.toLowerCase())}</b> is with the Circuit team. We’ll come back to you at ${esc(d.email)}.</p>
+          <p>Book your pass and we’ll attach the request to your registration.</p><a href="book.html">Book your pass →</a></div>`;
+        dlg.querySelector('.x').onclick = () => dlg.close();
+      } catch (e) {
+        btn.disabled = false; btn.textContent = 'Send request →'; msg.hidden = false;
+        msg.innerHTML = 'We couldn’t send this just now. Please try again, or <a href="book.html" style="text-decoration:underline">add it to your booking</a>: we’ve saved it in the booking notes for you.';
+      }
+    });
+    dlg.showModal();
+    setTimeout(() => dlg.querySelector('input[name=purpose]')?.focus(), 50);
+  };
+  window.tacRequestMeeting = open;
+
+  /* ---- 1. on every speaker biography ---- */
+  const bio = document.getElementById('bioDialog');
+  if (bio) {
+    const copy = bio.querySelector('.modal-copy');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tac-req'; b.style.marginTop = '14px';
+    b.textContent = 'Request a meeting →';
+    b.addEventListener('click', () => {
+      const ph = bio.querySelector('#modalPhoto');
+      const bg = ph ? getComputedStyle(ph).backgroundImage.replace(/^url\(["']?|["']?\)$/g, '') : '';
+      const nm = bio.querySelector('#modalName')?.textContent.trim() || '';
+      const card = [...document.querySelectorAll('#people .speaker-card')].find(c => c.querySelector('h3')?.textContent.trim() === nm);
+      const cimg = card?.querySelector('img'); const img = (cimg && (cimg.currentSrc || cimg.src)) || (bg && bg !== 'none' ? bg : '');
+      const who = {name: nm, title: bio.querySelector('#modalTitle')?.textContent.trim(), img};
+      bio.close(); open(who);
+    });
+    const back = copy && copy.querySelector('.bio-back');
+    if (back) copy.insertBefore(b, back); else if (copy) copy.appendChild(b);
+  }
+
+  /* ---- 2. in Find your place: per person, plus a curated request ---- */
+  const res = document.querySelector('#find-your-place .tac-result');
+  if (res) new MutationObserver(() => {
+    if (res.dataset.meet === res.innerHTML.length + '') return;
+    const pickedGoal = document.querySelector('#find-your-place button[data-k="goal"][aria-pressed=true]')?.textContent || '';
+    const purpose = /Capital/.test(pickedGoal) ? 'Co-investment' : /Deal/.test(pickedGoal) ? 'Present a project' : /Policy/.test(pickedGoal) ? 'Policy & regulation' : 'Partnership';
+    const edition = res.querySelector('h3')?.textContent.split(' ')[0];
+    res.querySelectorAll('.tac-meet > button').forEach(card => {
+      if (card.nextElementSibling?.classList.contains('tac-req')) return;
+      const m = document.createElement('button'); m.type = 'button'; m.className = 'tac-req ghost mini'; m.textContent = 'Request a meeting';
+      m.addEventListener('click', () => open({name: card.querySelector('strong')?.textContent, title: card.querySelector('span span')?.textContent,
+        img: card.querySelector('img')?.src, purpose, edition}));
+      card.insertAdjacentElement('afterend', m);
+    });
+    const cta = res.querySelector('.tac-cta');
+    if (cta && !cta.querySelector('.tac-req')) {
+      const g = document.createElement('button'); g.type = 'button'; g.className = 'tac-req ghost'; g.textContent = 'Request a curated meeting';
+      g.addEventListener('click', () => open({purpose, edition})); cta.appendChild(g);
+    }
+    res.dataset.meet = res.innerHTML.length + '';
+  }).observe(res, {childList: true, subtree: true});
+})();
+</script>
+<!-- ============ end Request a meeting ============ -->
 </body></html>
