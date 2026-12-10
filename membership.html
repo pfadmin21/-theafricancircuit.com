@@ -1510,6 +1510,15 @@ main.member-content h1,main.member-content h2{font-family:Arial,Helvetica,sans-s
 .tac-rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .tac-rv.in{opacity:1;transform:none}
 
+
+/* calm scroll: conference tone */
+.tac-line{opacity:1!important;transform:none!important;animation:none!important}
+.pillar.tac-pop,.pa-margin-question span.tac-pop{opacity:0;transform:translateY(10px)}
+.pillar.tac-pop.in,.pa-margin-question span.tac-pop.in{animation:tacFade .5s ease forwards}
+@keyframes tacFade{to{opacity:1;transform:none}}
+.tac-rv{transform:translateY(12px)!important;transition:opacity .45s ease,transform .5s ease!important}
+.tac-rv.in{transform:none!important}
+.tac-wipe{display:none!important}
 @media (prefers-reduced-motion:reduce){
   .tac-intro,.tac-wipe{display:none!important}
   .tac-pop,.tac-line,.tac-rv,.tac-node{opacity:1!important;transform:none!important;animation:none!important}
@@ -1619,7 +1628,7 @@ main.member-content h1,main.member-content h2{font-family:Arial,Helvetica,sans-s
   function stickers() {
     const pillars = [...document.querySelectorAll('.pillar')], qs = [...document.querySelectorAll('.pa-margin-question span')];
     [...pillars, ...qs].forEach(el => el.classList.add('tac-pop'));
-    io([...new Set([...pillars, ...qs].map(e => e.parentElement))], par => par.querySelectorAll('.tac-pop').forEach((s, i) => setTimeout(() => s.classList.add('in'), i * 180)));
+    io([...new Set([...pillars, ...qs].map(e => e.parentElement))], par => par.querySelectorAll('.tac-pop').forEach((s, i) => setTimeout(() => s.classList.add('in'), i * 90)));
     if (reduce) return;
     const nums = [...document.querySelectorAll('.pt-stats strong')].filter(s => /^\d+\+?$/.test(s.textContent.trim()));
     io(nums, s => { const m = s.textContent.trim().match(/^(\d+)(\+?)$/), to = +m[1], t0 = performance.now();
@@ -1654,14 +1663,14 @@ main.member-content h1,main.member-content h2{font-family:Arial,Helvetica,sans-s
   function reveals() {
     if (reduce) return;
     const els = [...document.querySelectorAll('.circuit-item, .pt-card, .gl-item, .speaker, article.card, .tcard')].slice(0, 120);
-    els.forEach((el, i) => { el.classList.add('tac-rv'); el.style.transitionDelay = (i % 4) * 70 + 'ms' });
+    els.forEach((el, i) => { el.classList.add('tac-rv'); el.style.transitionDelay = (i % 4) * 40 + 'ms' });
     io(els, el => el.classList.add('in'));
-    setTimeout(() => els.forEach(el => el.classList.add('in')), 5000);       // safety net
+    setTimeout(() => els.forEach(el => el.classList.add('in')), 2500);       // safety net
     new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.classList?.contains('gl-item')) { n.classList.add('tac-rv'); io([n], x => x.classList.add('in')) } })))
       .observe(document.body, {childList: true, subtree: true});
   }
 
-  headlines(); route(); stickers(); pathwayBand(); signOff(); reveals(); wipes(); intro();
+  headlines(); route(); stickers(); pathwayBand(); signOff(); reveals();
 })();
 </script>
 <!-- ============ end African Circuit spice layer ============ -->
