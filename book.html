@@ -1154,7 +1154,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   transition:transform .65s cubic-bezier(.7,0,.2,1)}
 .tac-intro.out{transform:translateY(-102%)}
 .tac-intro .wrap-i{display:flex;flex-direction:column;align-items:center;gap:22px}
-.tac-intro img{width:clamp(96px,12vw,150px);height:auto;border-radius:50%;opacity:0;transform:scale(.6) rotate(-25deg);
+.tac-intro img{width:clamp(96px,12vw,150px);height:auto;border-radius:50%;opacity:0;transform:scale(.85);
   transition:opacity .35s,transform .55s cubic-bezier(.2,1.25,.3,1)}
 .tac-intro.go img{opacity:1;transform:none}
 .tac-intro .tac-stk{font-size:clamp(30px,6vw,84px)}
@@ -1212,8 +1212,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 /* sign-off band (all pages) */
 .tac-sign{background:var(--tac-paper);padding:clamp(56px,7vw,100px) 0;text-align:center}
-.tac-sign img{display:block;margin:0 auto;position:static;width:clamp(88px,9vw,120px);height:auto;border-radius:50%;animation:tacSpin 40s linear infinite}
-@keyframes tacSpin{to{transform:rotate(360deg)}}
+.tac-sign img{display:block;margin:0 auto;position:static;width:clamp(88px,9vw,120px);height:auto;border-radius:50%}
 .tac-sign .stack{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px}
 .tac-sign .sub{font:800 13px Archivo,Arial,sans-serif;letter-spacing:.14em;color:var(--tac-teal);margin-top:18px;text-transform:uppercase}
 .tac-sign small{display:block;color:#5a5a50;font:13px Arial,sans-serif;margin-top:6px}
@@ -1226,7 +1225,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   .tac-intro,.tac-wipe{display:none!important}
   .tac-pop,.tac-line,.tac-rv,.tac-node{opacity:1!important;transform:none!important;animation:none!important}
   .tac-hl{background-size:100% 100%!important;color:#fff!important}
-  .tac-route .draw{clip-path:none!important}.tac-sign img{animation:none}
+  .tac-route .draw{clip-path:none!important}
 }
 </style>
 <script id="tac-spice-js">
