@@ -625,5 +625,246 @@ navEl.addEventListener('click',e=>{if(e.target.tagName==='A'){navEl.classList.re
 
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
+<!-- ============ The African Circuit · film "spice" layer ============
+     Brings the launch film's look onto the site: badge + sticker intro, teal page wipes, sticker headlines,
+     the dotted circuit route over Editions, sticker-slap pillars, count-ups, the deal-pathway band and the
+     "Building Africa" sign-off. Self-contained: paste right before </body> on every page. Respects reduced motion. -->
+<style id="tac-spice-css">
+:root{--tac-teal:#187F78;--tac-paper:#F0D7BB;--tac-ink:#0B1A1E}
+.tac-stk{display:inline-block;background:#fff;color:var(--tac-ink);font:900 clamp(22px,3.2vw,54px)/1.02 Archivo,"Arial Black",Arial,sans-serif;
+  letter-spacing:-.01em;text-transform:uppercase;padding:.16em .34em .12em;border-radius:.16em;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.tac-stk.t{color:var(--tac-teal)}
+.tac-pop{opacity:0;transform:scale(1.22) rotate(-2.5deg)}
+.tac-pop.in{animation:tacPop .32s cubic-bezier(.2,1.2,.3,1) forwards}
+@keyframes tacPop{to{opacity:1;transform:none}}
+
+/* intro */
+.tac-intro{position:fixed;inset:0;z-index:9999;background:var(--tac-paper);display:grid;place-items:center;cursor:pointer;
+  transition:transform .65s cubic-bezier(.7,0,.2,1)}
+.tac-intro.out{transform:translateY(-102%)}
+.tac-intro .wrap-i{display:flex;flex-direction:column;align-items:center;gap:22px}
+.tac-intro img{width:clamp(96px,12vw,150px);height:auto;border-radius:50%;opacity:0;transform:scale(.6) rotate(-25deg);
+  transition:opacity .35s,transform .55s cubic-bezier(.2,1.25,.3,1)}
+.tac-intro.go img{opacity:1;transform:none}
+.tac-intro .tac-stk{font-size:clamp(30px,6vw,84px)}
+.tac-intro small{font:700 11px Archivo,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--tac-ink);opacity:.55;margin-top:6px}
+
+/* page wipe between pages */
+.tac-wipe{position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden}
+.tac-wipe .p{position:absolute;inset:0 -20%;background:var(--tac-teal);display:grid;place-items:center;transform:translateX(-125%) skewX(-10deg);
+  transition:transform .38s cubic-bezier(.7,0,.25,1);box-shadow:-22px 0 0 var(--tac-paper),22px 0 0 var(--tac-paper)}
+.tac-wipe.in .p,.tac-wipe.hold .p{transform:translateX(0) skewX(-10deg)}
+.tac-wipe.out .p{transform:translateX(125%) skewX(-10deg);transition-duration:.55s}
+.tac-wipe .tac-stk{transform:skewX(10deg);font-size:clamp(28px,5vw,72px)}
+
+/* headlines */
+.tac-line{display:inline-block;opacity:0;transform:translateY(.45em)}
+.tac-line.in{animation:tacLine .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes tacLine{to{opacity:1;transform:none}}
+.tac-hl{display:inline;padding:0 .14em;margin:0 -.08em;border-radius:.08em;color:inherit;font-style:inherit;
+  background:linear-gradient(var(--tac-teal),var(--tac-teal)) no-repeat 0 0/0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  transition:background-size .7s cubic-bezier(.2,.8,.2,1),color .35s .15s}
+.tac-hl.in{background-size:100% 100%;color:#fff}
+.hero h1 em.tac-hl{font-style:normal}
+.hero h1 em.tac-hl.in{color:#fff!important}
+
+/* editions route */
+.circuit-grid{position:relative}
+.tac-route{position:absolute;left:0;right:0;top:-46px;height:46px;pointer-events:none;overflow:visible}
+.tac-route path{fill:none;stroke:var(--tac-teal);stroke-width:2.2;stroke-dasharray:7 8;stroke-linecap:round}
+.tac-route .draw{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.4,0,.2,1)}
+.tac-route.in .draw{clip-path:inset(0 0 0 0)}
+.tac-node{position:absolute;top:-18px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2.5px solid var(--tac-teal);background:#fff;
+  opacity:0;transform:scale(.3);transition:opacity .3s,transform .45s cubic-bezier(.2,1.4,.3,1);pointer-events:none}
+.tac-node.done{background:var(--tac-teal)}
+.tac-node.in{opacity:1;transform:none}
+.tac-node.next.in::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--tac-teal);animation:tacPulse 1.8s ease-out infinite}
+@keyframes tacPulse{from{transform:scale(.6);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.tac-node b{position:absolute;top:-24px;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 9px Archivo,Arial,sans-serif;letter-spacing:.16em;color:var(--tac-teal)}
+
+/* pillars + questions: sticker slap */
+.pillar.tac-pop,.pa-margin-question span.tac-pop{opacity:0}
+.pa-margin-question span.tac-pop.in{display:inline-block}
+
+/* deal-pathway band (home) */
+.tac-band{background:var(--tac-teal);color:#fff;padding:clamp(56px,8vw,110px) 0;position:relative;overflow:hidden}
+.tac-band .w{width:min(1400px,100%);margin:auto;padding:0 clamp(24px,4.2vw,80px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,90px);align-items:center}
+.tac-band .k{font:700 11px Archivo,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.75;display:block;margin-bottom:18px}
+.tac-band .stack{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.tac-pipe{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.tac-pipe span{font:800 13px Archivo,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:11px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);
+  color:rgba(255,255,255,.55);transition:background .3s,color .3s,border-color .3s}
+.tac-pipe span.on{background:#fff;color:var(--tac-teal);border-color:#fff}
+.tac-pipe i{display:block;width:1.5px;height:16px;margin-left:26px;background:rgba(255,255,255,.45)}
+.tac-band a.go{display:inline-block;margin-top:26px;background:#fff;color:var(--tac-teal);padding:16px 24px;border-radius:999px;font:600 14px Arial,sans-serif}
+@media(max-width:900px){.tac-band .w{grid-template-columns:1fr}}
+
+/* sign-off band (all pages) */
+.tac-sign{background:var(--tac-paper);padding:clamp(56px,7vw,100px) 0;text-align:center}
+.tac-sign img{display:block;margin:0 auto;position:static;width:clamp(88px,9vw,120px);height:auto;border-radius:50%;animation:tacSpin 40s linear infinite}
+@keyframes tacSpin{to{transform:rotate(360deg)}}
+.tac-sign .stack{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px}
+.tac-sign .sub{font:800 13px Archivo,Arial,sans-serif;letter-spacing:.14em;color:var(--tac-teal);margin-top:18px;text-transform:uppercase}
+.tac-sign small{display:block;color:#5a5a50;font:13px Arial,sans-serif;margin-top:6px}
+.tac-sign a{display:inline-block;margin-top:22px;background:var(--tac-teal);color:#fff;padding:14px 24px;border-radius:999px;font:600 14px Arial,sans-serif}
+
+.tac-rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.tac-rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .tac-intro,.tac-wipe{display:none!important}
+  .tac-pop,.tac-line,.tac-rv,.tac-node{opacity:1!important;transform:none!important;animation:none!important}
+  .tac-hl{background-size:100% 100%!important;color:#fff!important}
+  .tac-route .draw{clip-path:none!important}.tac-sign img{animation:none}
+}
+</style>
+<script id="tac-spice-js">
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const badge = (document.querySelector('header .brand img') || {}).src || '';
+  const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const isHome = page === '' || page === 'index.html' || !!document.getElementById('editions');
+  const io = (els, fn, opts) => {
+    if (reduce || !('IntersectionObserver' in window)) { els.forEach(fn); return }
+    const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(e.target); o.unobserve(e.target) } }), opts || {rootMargin: '0px 0px -10% 0px'});
+    els.forEach(el => o.observe(el));
+  };
+  const stk = (txt, teal) => `<span class="tac-stk${teal ? ' t' : ''} tac-pop">${txt}</span>`;
+  const popIn = (root, gap = 260, start = 0) => root.querySelectorAll('.tac-pop').forEach((s, i) => setTimeout(() => s.classList.add('in'), start + i * gap));
+
+  /* 1 — intro: badge + "CONNECTING / AFRICA." stickers, once per session */
+  function intro() {
+    if (reduce) return;
+    try { if (sessionStorage.getItem('tac-intro')) return; sessionStorage.setItem('tac-intro', '1') } catch {}
+    const el = document.createElement('div'); el.className = 'tac-intro'; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = `<div class="wrap-i">${badge ? `<img alt="" src="${badge}">` : ''}${stk('CONNECTING')}${stk('AFRICA.', true)}<small>Capital · Policy · Investment</small></div>`;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('go')); popIn(el, 300, 380);
+    const end = () => { if (el.dataset.out) return; el.dataset.out = 1; el.classList.add('out'); setTimeout(() => el.remove(), 700); removeEventListener('keydown', end) };
+    setTimeout(end, 2300); el.addEventListener('click', end); addEventListener('keydown', end);
+  }
+
+  /* 2 — teal sticker wipe when moving between pages */
+  function wipes() {
+    if (reduce) return;
+    let arriving = null; try { arriving = sessionStorage.getItem('tac-wipe'); sessionStorage.removeItem('tac-wipe') } catch {}
+    const make = (label, cls) => { const w = document.createElement('div'); w.className = 'tac-wipe ' + cls; w.setAttribute('aria-hidden', 'true');
+      w.innerHTML = `<div class="p">${stk(label)}</div>`; document.body.appendChild(w); return w };
+    if (arriving) {                                   // page opens under the panel, then it slides away
+      const w = make(arriving, 'hold'); w.querySelector('.tac-pop').classList.add('in');
+      setTimeout(() => { w.classList.remove('hold'); w.classList.add('out'); setTimeout(() => w.remove(), 600) }, 160);
+    }
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (a.target && a.target !== '_self' || a.hasAttribute('download')) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || !/\.html?$|\/$/.test(url.pathname)) return;
+      if (url.pathname === location.pathname) return;     // same-page anchors keep their smooth scroll
+      e.preventDefault();
+      const label = (a.textContent || 'The Circuit').replace(/[→↗]/g, '').trim().slice(0, 28).toUpperCase() || 'THE CIRCUIT';
+      const w = make(label, ''); requestAnimationFrame(() => requestAnimationFrame(() => { w.classList.add('in'); setTimeout(() => w.querySelector('.tac-pop').classList.add('in'), 140) }));
+      try { sessionStorage.setItem('tac-wipe', label) } catch {}
+      setTimeout(() => { location.href = url.href }, 430);
+    });
+  }
+
+  /* 3 — headlines: lines rise in, key words get the film's teal sticker mark */
+  function headlines() {
+    const heads = [...document.querySelectorAll('main h1, h1, section h2')].filter((h, i, arr) => arr.indexOf(h) === i && !h.closest('.tac-band,.tac-sign'));
+    heads.forEach(h => {
+      if (h.dataset.tac) return; h.dataset.tac = 1;
+      const parts = h.innerHTML.split(/<br\s*\/?>/i);
+      h.innerHTML = parts.map(p => `<span class="tac-line">${p}</span>`).join('<br>');
+      const em = h.querySelector('em'); if (em) em.classList.add('tac-hl');
+      const txt = h.textContent;
+      if (/four cities|in the room\.$|continues\./i.test(txt) && h.closest('#editions,#partner,#attend')) {
+        const last = h.querySelectorAll('.tac-line'); const l = last[last.length - 1];
+        if (l) l.innerHTML = `<span class="tac-hl">${l.innerHTML}</span>`;
+      }
+    });
+    io(heads, h => {
+      h.querySelectorAll('.tac-line').forEach((l, i) => setTimeout(() => l.classList.add('in'), i * 130));
+      h.querySelectorAll('.tac-hl').forEach(m => setTimeout(() => m.classList.add('in'), 140 * h.querySelectorAll('.tac-line').length + 200));
+    });
+  }
+
+  /* 4 — editions: the dotted circuit route draws across the city cards */
+  function route() {
+    const grid = document.querySelector('.circuit-grid'); if (!grid) return;
+    const cards = [...grid.querySelectorAll('.circuit-item')]; if (cards.length < 2) return;
+    const build = () => {
+      grid.querySelectorAll('.tac-route,.tac-node').forEach(n => n.remove());
+      const gb = grid.getBoundingClientRect();
+      const xs = cards.map(c => { const r = c.getBoundingClientRect(); return [r.left - gb.left + r.width / 2, r.top - gb.top] });
+      if (new Set(xs.map(p => Math.round(p[1]))).size > 1) return;     // stacked on mobile: skip the route
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'tac-route');
+      svg.setAttribute('viewBox', `0 0 ${gb.width} 46`); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
+      let d = `M${xs[0][0]} 35`; for (let i = 1; i < xs.length; i++) { const a = xs[i - 1][0], b = xs[i][0]; d += ` Q${(a + b) / 2} 2 ${b} 35` }
+      svg.innerHTML = `<g class="draw"><path d="${d}"/></g>`; grid.appendChild(svg);
+      cards.forEach((c, i) => {
+        const st = (c.querySelector('.status')?.textContent || c.textContent).toLowerCase();
+        const n = document.createElement('span'); n.className = 'tac-node' + (/completed/.test(st) ? ' done' : /next/.test(st) ? ' next' : '');
+        n.style.left = xs[i][0] + 'px'; n.setAttribute('aria-hidden', 'true');
+        const code = (c.querySelector('.city-code')?.textContent || '').split('/').pop().trim(); n.innerHTML = `<b>${code}</b>`;
+        grid.appendChild(n); n.dataset.i = i;
+      });
+      return svg;
+    };
+    let svg = build();
+    io([grid], () => { svg = svg || build(); if (!svg) return; svg.classList.add('in');
+      grid.querySelectorAll('.tac-node').forEach(n => setTimeout(() => n.classList.add('in'), 250 + n.dataset.i * 380)) }, {rootMargin: '0px 0px -25% 0px'});
+    let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { svg = build(); if (svg) { svg.classList.add('in'); grid.querySelectorAll('.tac-node').forEach(n => n.classList.add('in')) } }, 200) });
+  }
+
+  /* 5 — pillars and questions slap in like the film's stickers; stats count up */
+  function stickers() {
+    const pillars = [...document.querySelectorAll('.pillar')], qs = [...document.querySelectorAll('.pa-margin-question span')];
+    [...pillars, ...qs].forEach(el => el.classList.add('tac-pop'));
+    io([...new Set([...pillars, ...qs].map(e => e.parentElement))], par => par.querySelectorAll('.tac-pop').forEach((s, i) => setTimeout(() => s.classList.add('in'), i * 180)));
+    if (reduce) return;
+    const nums = [...document.querySelectorAll('.pt-stats strong')].filter(s => /^\d+\+?$/.test(s.textContent.trim()));
+    io(nums, s => { const m = s.textContent.trim().match(/^(\d+)(\+?)$/), to = +m[1], t0 = performance.now();
+      const step = now => { const k = Math.min(1, (now - t0) / 1000); s.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + m[2]; if (k < 1) requestAnimationFrame(step) };
+      s.textContent = '0' + m[2]; requestAnimationFrame(step) });
+  }
+
+  /* 6 — the film's closing promise as a band after "About the Circuit" (home only) */
+  function pathwayBand() {
+    const about = document.getElementById('circuit'); if (!about || !isHome) return;
+    const band = document.createElement('section'); band.className = 'tac-band'; band.setAttribute('aria-label', 'From opportunity to deal pathway');
+    const steps = ['Curate', 'Convene', 'Connect', 'Convert', 'Confirm'];
+    band.innerHTML = `<div class="w"><div><span class="k">How the Circuit works</span><div class="stack">${stk('Come with an')}${stk('opportunity.')}${stk('Leave with a')}${stk('deal pathway.', true)}</div>
+      <a class="go" href="#partner">Request the brief →</a></div>
+      <div class="tac-pipe" aria-label="Curate, convene, connect, convert, confirm">${steps.map((s, i) => `${i ? '<i></i>' : ''}<span>${s}</span>`).join('')}</div></div>`;
+    about.insertAdjacentElement('afterend', band);
+    io([band], () => { popIn(band, 230); band.querySelectorAll('.tac-pipe span').forEach((s, i) => setTimeout(() => s.classList.add('on'), 900 + i * 320)) }, {rootMargin: '0px 0px -20% 0px'});
+  }
+
+  /* 7 — sign-off before the footer: rotating badge + "Building Africa. By Africa. For Africa." */
+  function signOff() {
+    const foot = document.querySelector('footer'); if (!foot) return;
+    const h1 = document.querySelector('h1'); if (h1 && /building africa/i.test(h1.textContent)) return;   // page already leads with it
+    const s = document.createElement('section'); s.className = 'tac-sign'; s.setAttribute('aria-label', 'Building Africa, by Africa, for Africa');
+    s.innerHTML = `${badge ? `<img alt="" src="${badge}">` : ''}<div class="stack">${stk('Building Africa.')}${stk('By Africa.')}${stk('For Africa.', true)}</div>
+      <div class="sub">The African Circuit</div><small>Capital / Policy / Investment</small><a href="membership.html">Join the network →</a>`;
+    foot.insertAdjacentElement('beforebegin', s);
+    io([s], () => popIn(s, 260));
+  }
+
+  /* 8 — gentle reveals for cards and tiles */
+  function reveals() {
+    if (reduce) return;
+    const els = [...document.querySelectorAll('.circuit-item, .pt-card, .gl-item, .speaker, article.card, .tcard')].slice(0, 120);
+    els.forEach((el, i) => { el.classList.add('tac-rv'); el.style.transitionDelay = (i % 4) * 70 + 'ms' });
+    io(els, el => el.classList.add('in'));
+    setTimeout(() => els.forEach(el => el.classList.add('in')), 5000);       // safety net
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.classList?.contains('gl-item')) { n.classList.add('tac-rv'); io([n], x => x.classList.add('in')) } })))
+      .observe(document.body, {childList: true, subtree: true});
+  }
+
+  headlines(); route(); stickers(); pathwayBand(); signOff(); reveals(); wipes(); intro();
+})();
+</script>
+<!-- ============ end African Circuit spice layer ============ -->
 </body>
 </html>
