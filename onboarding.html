@@ -1608,7 +1608,7 @@ main.member-content h1,main.member-content h2{font-family:Arial,Helvetica,sans-s
       h.innerHTML = parts.map(p => `<span class="tac-line">${p}</span>`).join('<br>');
       const em = h.querySelector('em'); if (em) em.classList.add('tac-hl');
       const txt = h.textContent;
-      if (/four cities|in the room\.$|continues\./i.test(txt) && h.closest('#editions,#partner,#attend')) {
+      if (/four cities|five cities|in the room\.$|continues\./i.test(txt) && h.closest('#editions,#partner,#attend')) {
         const last = h.querySelectorAll('.tac-line'); const l = last[last.length - 1];
         if (l) l.innerHTML = `<span class="tac-hl">${l.innerHTML}</span>`;
       }

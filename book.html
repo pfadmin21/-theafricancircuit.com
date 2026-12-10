@@ -1296,7 +1296,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
       h.innerHTML = parts.map(p => `<span class="tac-line">${p}</span>`).join('<br>');
       const em = h.querySelector('em'); if (em) em.classList.add('tac-hl');
       const txt = h.textContent;
-      if (/four cities|in the room\.$|continues\./i.test(txt) && h.closest('#editions,#partner,#attend')) {
+      if (/four cities|five cities|in the room\.$|continues\./i.test(txt) && h.closest('#editions,#partner,#attend')) {
         const last = h.querySelectorAll('.tac-line'); const l = last[last.length - 1];
         if (l) l.innerHTML = `<span class="tac-hl">${l.innerHTML}</span>`;
       }
@@ -1428,7 +1428,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 <script id="tac-meet-js">
 (() => {
   const ENDPOINT = 'https://formspree.io/f/xeaoklgq';                 // the Circuit's existing form inbox
-  const PURPOSES = ['Co-investment', 'Present a project', 'Raise capital', 'Policy & regulation', 'Partnership', 'Market entry'];
+  const PURPOSES = ['Co-investment', 'Present a project', 'Raise capital', 'Climate & nature finance', 'Fund, legal & advisory services', 'Policy & regulation', 'Partnership', 'Market entry'];
   const EDITIONS = ['Cape Town Assembly · mid-February 2027', 'Nairobi Curated Dinner · 18 March 2027', 'Either edition'];
   const $ = (s, r = document) => r.querySelector(s);
   const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -1529,7 +1529,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   if (res) new MutationObserver(() => {
     if (res.dataset.meet === res.innerHTML.length + '') return;
     const pickedGoal = document.querySelector('#find-your-place button[data-k="goal"][aria-pressed=true]')?.textContent || '';
-    const purpose = /Capital/.test(pickedGoal) ? 'Co-investment' : /Deal/.test(pickedGoal) ? 'Present a project' : /Policy/.test(pickedGoal) ? 'Policy & regulation' : 'Partnership';
+    const purpose = /Climate/.test(pickedGoal) ? 'Climate & nature finance' : /services/.test(pickedGoal) ? 'Fund, legal & advisory services' : /Capital/.test(pickedGoal) ? 'Co-investment' : /Deal/.test(pickedGoal) ? 'Present a project' : /Policy/.test(pickedGoal) ? 'Policy & regulation' : 'Partnership';
     const edition = res.querySelector('h3')?.textContent.split(' ')[0];
     res.querySelectorAll('.tac-meet > button').forEach(card => {
       if (card.nextElementSibling?.classList.contains('tac-req')) return;
